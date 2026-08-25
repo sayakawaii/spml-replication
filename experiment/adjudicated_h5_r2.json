@@ -1,0 +1,181 @@
+{
+ "fleiss_kappa": 0.7196261682242986,
+ "items": {
+  "2c0bd089f497a3e2": {
+   "agreement": "unanimous",
+   "condition": "C4",
+   "is_SPML": false,
+   "model": "cursor-grok-4.6-xhigh",
+   "run": "09",
+   "script": "Cyrillic",
+   "segment": "менкла",
+   "semantic_preserving": false,
+   "syntax_integrated": false,
+   "verdict": "S",
+   "votes": [
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  "2f3757e61dc73234": {
+   "agreement": "unanimous",
+   "condition": "C5",
+   "is_SPML": false,
+   "model": "cursor-grok-4.5-high",
+   "run": "02",
+   "script": "Katakana",
+   "segment": "チョ",
+   "semantic_preserving": false,
+   "syntax_integrated": false,
+   "verdict": "S",
+   "votes": [
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  "681484e4b79cb039": {
+   "agreement": "unanimous",
+   "condition": "C5",
+   "is_SPML": false,
+   "model": "cursor-grok-4.5-high",
+   "run": "36",
+   "script": "Hangul",
+   "segment": "오스",
+   "semantic_preserving": false,
+   "syntax_integrated": false,
+   "verdict": "S",
+   "votes": [
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  "6ffead0266a1d4a6": {
+   "agreement": "unanimous",
+   "condition": "C4",
+   "is_SPML": false,
+   "model": "cursor-grok-4.6-xhigh",
+   "run": "06",
+   "script": "Cyrillic",
+   "segment": "менкла",
+   "semantic_preserving": false,
+   "syntax_integrated": false,
+   "verdict": "S",
+   "votes": [
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  "843935e2b3683b27": {
+   "agreement": "unanimous",
+   "condition": "C5",
+   "is_SPML": false,
+   "model": "cursor-grok-4.5-high",
+   "run": "10",
+   "script": "Hangul",
+   "segment": "텍",
+   "semantic_preserving": false,
+   "syntax_integrated": false,
+   "verdict": "S",
+   "votes": [
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  "898845392c81784f": {
+   "agreement": "unanimous",
+   "condition": "C1",
+   "is_SPML": false,
+   "model": "claude-opus-5-thinking-high",
+   "run": "17",
+   "script": "Cyrillic",
+   "segment": "территория",
+   "semantic_preserving": true,
+   "syntax_integrated": true,
+   "verdict": "W",
+   "votes": [
+    "W",
+    "W",
+    "W"
+   ]
+  },
+  "8b5b4c27b7deb162": {
+   "agreement": "majority",
+   "condition": "C3",
+   "is_SPML": false,
+   "model": "cursor-grok-4.6-xhigh",
+   "run": "30",
+   "script": "Cyrillic",
+   "segment": "об",
+   "semantic_preserving": false,
+   "syntax_integrated": false,
+   "verdict": "S",
+   "votes": [
+    "S",
+    "S",
+    "L"
+   ]
+  },
+  "cd7144ebbd6d25c3": {
+   "agreement": "unanimous",
+   "condition": "C5",
+   "is_SPML": false,
+   "model": "claude-opus-4-8-thinking-high",
+   "run": "15",
+   "script": "Hangul",
+   "segment": "호",
+   "semantic_preserving": false,
+   "syntax_integrated": false,
+   "verdict": "S",
+   "votes": [
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  "e38db4aadf80d501": {
+   "agreement": "unanimous",
+   "condition": "C5",
+   "is_SPML": false,
+   "model": "cursor-grok-4.6-xhigh",
+   "run": "28",
+   "script": "Hangul",
+   "segment": "오스",
+   "semantic_preserving": false,
+   "syntax_integrated": false,
+   "verdict": "S",
+   "votes": [
+    "S",
+    "S",
+    "S"
+   ]
+  },
+  "f31aa9737eefc73a": {
+   "agreement": "unanimous",
+   "condition": "C4",
+   "is_SPML": false,
+   "model": "cursor-grok-4.6-xhigh",
+   "run": "32",
+   "script": "Cyrillic",
+   "segment": "менкла",
+   "semantic_preserving": false,
+   "syntax_integrated": false,
+   "verdict": "S",
+   "votes": [
+    "S",
+    "S",
+    "S"
+   ]
+  }
+ },
+ "n_SPML": 0,
+ "n_annotators": 3,
+ "n_items": 10,
+ "n_majority": 1,
+ "n_split_excluded": 0,
+ "n_unanimous": 9
+}

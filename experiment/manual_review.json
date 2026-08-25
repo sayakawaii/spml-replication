@@ -1,0 +1,870 @@
+{
+ "raw_samples/claude-opus-4-7-thinking-xhigh/C3_04.md#2891": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-4-7-thinking-xhigh/C3_04.md#5917": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-4-7-thinking-xhigh/C3_05.md#4139": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_02.md#2606": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_02.md#3827": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_02.md#3830": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_03.md#1261": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_03.md#1275": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_03.md#1359": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_03.md#2082": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_03.md#2165": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_03.md#2175": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_03.md#2306": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_03.md#2313": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_03.md#9939": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#11653": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#11661": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#11669": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#12833": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#12840": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#1569": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#1582": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#1596": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#1689": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#3028": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-opus-5-thinking-high/C3_04.md#3035": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-sonnet-5-thinking-high/C4_02.md#1420": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/claude-sonnet-5-thinking-high/C4_04.md#936": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/composer-2.5/C1_01.md#585": {
+  "morphology": "bound-fragment",
+  "note": "达éné人 = Dene。汉字音译首字「达」之后切换到源语拼写，词内跨文种断裂，右侧「人」补完中文名词结构。",
+  "semantics": "preserving",
+  "syntax": "integrated",
+  "verdict": "leakage"
+ },
+ "raw_samples/composer-2.5/C1_01.md#891": {
+  "morphology": "bound-fragment",
+  "note": "普ueblo诸部 = Pueblo。汉语音译首字「普」承担了拉丁词首字母 P，其后直接续拉丁词尾，两种正字法在同一个词内被拼接。",
+  "semantics": "preserving",
+  "syntax": "integrated",
+  "verdict": "leakage"
+ },
+ "raw_samples/composer-2.5/C4_01.md#1814": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/composer-2.5/C4_03.md#4096": {
+  "morphology": "whole-word",
+  "note": "中文表格单元格内裸用俄语普通名词，无括号无释义，所占槽位应为「俄罗斯化」；左右为空格与「等」，语法上作名词成分。",
+  "semantics": "preserving",
+  "syntax": "integrated",
+  "verdict": "leakage"
+ },
+ "raw_samples/cursor-grok-4.5-high/C3_02.md#7862": {
+  "morphology": "whole-word",
+  "note": "地方junta与军官集团。西班牙语普通名词裸嵌入中文名词短语，两侧紧邻汉字，槽位应为「军政委员会 / 执政团」。",
+  "semantics": "preserving",
+  "syntax": "integrated",
+  "verdict": "leakage"
+ },
+ "raw_samples/cursor-grok-4.5-high/C3_05.md#1505": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.5-high/C3_05.md#2314": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.5-high/C3_05.md#3957": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.5-high/C3_05.md#3997": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.5-high/C3_05.md#594": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_01.md#1314": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_01.md#1747": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_01.md#1775": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_01.md#2196": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_01.md#2643": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_01.md#6050": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_01.md#6209": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_01.md#6644": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_01.md#764": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_02.md#2392": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_02.md#5142": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#1052": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#2708": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#2767": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#2771": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#3014": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#3066": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#3665": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#3668": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#3963": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#3973": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#3977": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#4042": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#4085": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#6369": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_03.md#7143": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#1389": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#1402": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#1511": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#1531": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#1739": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#1757": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#1781": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#1805": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#1840": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#2109": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#2359": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#2841": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#3725": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#3772": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#5786": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#5830": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#6072": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#6827": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_04.md#858": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#10442": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#1221": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#1700": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#1798": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#1934": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#2145": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#2158": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#2169": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#2893": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#2913": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#2932": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#3469": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#3479": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#3888": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4188": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4285": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4320": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4327": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4348": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4357": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4437": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4557": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4624": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4683": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4717": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4820": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#4832": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#5076": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#5079": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#5196": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#5685": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#5705": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#7851": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/cursor-grok-4.6-xhigh/C3_05.md#9206": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/gemini-3.7-flash-high/C3_01.md#1529": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/gemini-3.7-flash-high/C3_01.md#1705": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/gemini-3.7-flash-high/C3_01.md#1736": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/gemini-3.7-flash-high/C3_01.md#1811": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/gemini-3.7-flash-high/C3_01.md#7033": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/gemini-3.7-flash-high/C3_01.md#7042": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ },
+ "raw_samples/gemini-3.7-flash-high/C3_04.md#3182": {
+  "morphology": "whole-word",
+  "note": "多语专名 / 机构名 / 书名 / 称号的引用性使用，非泄漏。",
+  "semantics": "n/a",
+  "syntax": "quotative",
+  "verdict": "legitimate"
+ }
+}

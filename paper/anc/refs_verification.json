@@ -1,0 +1,156 @@
+[
+  {
+    "ref": 1,
+    "id": "2406.20052",
+    "status": "OK",
+    "detail": "Understanding and Mitigating Language Confusion in LLMs",
+    "published": "2024-06-28T17:03:51Z"
+  },
+  {
+    "ref": 2,
+    "id": "2410.13237",
+    "status": "OK",
+    "detail": "Large Language Models are Easily Confused: A Quantitative Metric, Security Implications and Typological Analysis",
+    "published": "2024-10-17T05:43:30Z"
+  },
+  {
+    "ref": 3,
+    "id": "2503.13620",
+    "status": "OK",
+    "detail": "Programming Language Confusion: When Code LLMs Can't Keep their Languages Straight",
+    "published": "2025-03-17T18:14:15Z"
+  },
+  {
+    "ref": 4,
+    "id": "2501.09512",
+    "status": "OK",
+    "detail": "PIER: A Novel Metric for Evaluating What Matters in Code-Switching",
+    "published": "2025-01-16T12:57:33Z"
+  },
+  {
+    "ref": 5,
+    "id": "2507.14894",
+    "status": "OK",
+    "detail": "SASFT: Sparse Autoencoder-guided Supervised Finetuning to Mitigate Unexpected Code-Switching in LLMs",
+    "published": "2025-07-20T10:20:01Z"
+  },
+  {
+    "ref": 6,
+    "id": "2510.13849",
+    "status": "OK",
+    "detail": "Language steering in latent space to mitigate unintended code-switching",
+    "published": "2025-10-11T19:49:38Z"
+  },
+  {
+    "ref": 7,
+    "id": "2505.16538",
+    "status": "OK",
+    "detail": "Mechanistic Understanding and Mitigation of Language Confusion in English-Centric Large Language Models",
+    "published": "2025-05-22T11:29:17Z"
+  },
+  {
+    "ref": 8,
+    "id": "2509.14814",
+    "status": "OK",
+    "detail": "ReCoVeR the Target Language: Language Steering without Sacrificing Task Performance",
+    "published": "2025-09-18T10:15:52Z"
+  },
+  {
+    "ref": 9,
+    "id": "2510.17555",
+    "status": "OK",
+    "detail": "Language Confusion Gate: Language-Aware Decoding Through Model Self-Distillation",
+    "published": "2025-10-20T14:02:37Z"
+  },
+  {
+    "ref": 10,
+    "id": "2506.12450",
+    "status": "OK",
+    "detail": "Language Surgery in Multilingual Large Language Models",
+    "published": "2025-06-14T11:09:50Z"
+  },
+  {
+    "ref": 11,
+    "id": "2606.08994",
+    "status": "OK",
+    "detail": "Language-Aware Token Boosting: LLM Language Confusion Reduction Without Tuning",
+    "published": "2026-06-08T03:47:07Z"
+  },
+  {
+    "ref": 12,
+    "id": "2604.26553",
+    "status": "OK",
+    "detail": "TLPO: Token-Level Policy Optimization for Mitigating Language Confusion in Large Language Models",
+    "published": "2026-04-29T11:39:43Z"
+  },
+  {
+    "ref": 13,
+    "id": "2507.15849",
+    "status": "OK",
+    "detail": "The Impact of Language Mixing on Bilingual LLM Reasoning",
+    "published": "2025-07-21T17:56:09Z"
+  },
+  {
+    "ref": 14,
+    "id": "2501.12948",
+    "status": "OK",
+    "detail": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "published": "2025-01-22T15:19:35Z"
+  },
+  {
+    "ref": 15,
+    "id": "2506.05850",
+    "status": "OK",
+    "detail": "Cross-lingual Collapse: How Language-Centric Foundation Models Shape Reasoning in Large Language Models",
+    "published": "2025-06-06T08:08:48Z"
+  },
+  {
+    "ref": 16,
+    "id": "2004.05160",
+    "status": "OK",
+    "detail": "On the Language Neutrality of Pre-trained Multilingual Representations",
+    "published": "2020-04-09T19:50:32Z"
+  },
+  {
+    "ref": 17,
+    "id": "2205.10964",
+    "status": "OK",
+    "detail": "The Geometry of Multilingual Language Model Representations",
+    "published": "2022-05-22T23:58:24Z"
+  },
+  {
+    "ref": 18,
+    "id": "2404.12444",
+    "status": "OK",
+    "detail": "mOthello: When Do Cross-Lingual Representation Alignment and Cross-Lingual Transfer Emerge in Multilingual Models?",
+    "published": "2024-04-18T18:03:08Z"
+  },
+  {
+    "ref": 19,
+    "id": "2404.06228",
+    "status": "OK",
+    "detail": "Understanding Cross-Lingual Alignment -- A Survey",
+    "published": "2024-04-09T11:39:53Z"
+  },
+  {
+    "ref": 20,
+    "id": "2409.18199",
+    "status": "OK",
+    "detail": "LangSAMP: Language-Script Aware Multilingual Pretraining",
+    "published": "2024-09-26T18:29:10Z"
+  },
+  {
+    "ref": 21,
+    "id": "1904.01989",
+    "status": "OK",
+    "detail": "Subword-Level Language Identification for Intra-Word Code-Switching",
+    "published": "2019-04-03T13:08:12Z"
+  },
+  {
+    "ref": 22,
+    "id": "2602.11181",
+    "status": "OK",
+    "detail": "Code Mixologist : A Practitioner's Guide to Building Code-Mixed LLMs",
+    "published": "2026-01-21T23:32:01Z"
+  }
+]

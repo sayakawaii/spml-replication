@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: >-
+  Semantics-Preserving Morphemic Leakage: A Preregistered
+  Two-Round Study of Sub-Lexical Cross-Script Leakage in
+  Large Language Model Output
+message: >-
+  If you use this data or code, please cite the accompanying
+  paper.
+type: dataset
+authors:
+  - family-names: Huang
+    given-names: Minghe
+    email: minghe.huang@outlook.com
+repository-code: https://github.com/sayakawaii/spml-replication
+license: MIT
+license-url: https://github.com/sayakawaii/spml-replication/blob/main/LICENSE
+keywords:
+  - large language models
+  - language confusion
+  - code-switching
+  - multilingual NLP
+  - tokenization
+  - preregistered replication

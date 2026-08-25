@@ -1,0 +1,102 @@
+% ---------------------------------------------------------------------------
+% Shared preamble. Compiled with XeLaTeX (required: the paper quotes Cyrillic,
+% Greek, Han, Hangul and Katakana in running text).
+%
+% arXiv format compliance: 11pt type, 1in margins, single spacing, no line
+% numbers, no watermarks, no margin notes.
+% ---------------------------------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+% normalem: keep \emph as italics; \sout marks limitations retired by round two.
+\usepackage[normalem]{ulem}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+
+% --- Latin / Greek: TeX Gyre Termes (Times clone, ships with TeX Live) -------
+\setmainfont{texgyretermes}[
+  Extension      = .otf,
+  UprightFont    = *-regular,
+  BoldFont       = *-bold,
+  ItalicFont     = *-italic,
+  BoldItalicFont = *-bolditalic,
+]
+\setmonofont{texgyrecursor}[
+  Extension      = .otf,
+  UprightFont    = *-regular,
+  BoldFont       = *-bold,
+  ItalicFont     = *-italic,
+  BoldItalicFont = *-bolditalic,
+  Scale          = 0.85,
+]
+
+% --- Cyrillic: Termes has no Cyrillic coverage, so fall back to DejaVu Serif.
+% The .ttf files are bundled with this submission so that compilation does not
+% depend on fontconfig, which arXiv's TeX Live does not populate.
+%
+% ucharclasses would switch fonts automatically but takes over every Unicode
+% block and so breaks xeCJK; every Cyrillic run is therefore wrapped in \cyr
+% by hand. check_scripts.py fails the build if any bare Cyrillic slips through.
+\newfontfamily\cyrillicfont{DejaVuSerif}[
+  Path         = ./,
+  Extension    = .ttf,
+  UprightFont  = *,
+  BoldFont     = *-Bold,
+  Scale        = 0.92,
+]
+\newcommand{\cyr}[1]{{\cyrillicfont #1}}
+% Termes also lacks accented Greek (U+03AC and friends), so \gk shares the
+% DejaVu face. Greek letters used as statistical symbols are set in math mode
+% and are unaffected.
+\newcommand{\gk}[1]{{\cyrillicfont #1}}
+
+% --- CJK: Han, Hangul and Katakana each need a different face ---------------
+\setCJKmainfont{FandolSong-Regular.otf}[
+  BoldFont = FandolSong-Bold.otf,
+  Scale    = 1.08,
+]
+\setCJKsansfont{FandolHei-Regular.otf}[Scale = 1.08]
+\newCJKfontfamily\kanafont{HaranoAjiMincho-Regular.otf}[Scale = 1.08]
+\newCJKfontfamily\hangulfont{batang.ttf}[Scale = 1.08]
+
+% Explicit wrappers for the Hangul and Katakana examples quoted in the text.
+\newcommand{\kor}[1]{{\hangulfont #1}}
+\newcommand{\kana}[1]{{\kanafont #1}}
+
+% --- Notation for leaked fragments ------------------------------------------
+% \leak marks the segment that crossed the script boundary.
+\newcommand{\leak}[1]{\textbf{#1}}
+
+% xeCJK inserts glue between Han and Western characters, which is right for
+% ordinary mixed-script prose but would falsify the central evidence of this
+% paper: the claim about 普ueblo is precisely that nothing separates the
+% transliteration prefix from the source-language orthography. \splitword
+% suppresses that glue so quoted split words appear exactly as generated.
+\newcommand{\splitword}[1]{{\xeCJKsetup{CJKecglue={}}#1}}
+
+% FandolSong sits visually smaller than Termes at the same nominal size; without
+% this the Han prefix of a split word looks subscripted next to the Latin tail.
+\xeCJKsetup{PunctStyle=plain}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+
+% Model identifiers such as claude-opus-4-7-thinking-xhigh are long, set in a
+% monospace face that TeX will not hyphenate, and appear in running prose;
+% without extra stretch they overflow the measure.
+\setlength{\emergencystretch}{3em}
+
+\hypersetup{
+  pdftitle  = {Semantics-Preserving Morphemic Leakage: A Preregistered
+               Confirmatory Study of Intra-Word Cross-Script Splitting in
+               Frontier LLMs},
+  pdfauthor = {Minghe Huang},
+}

@@ -1,0 +1,1371 @@
+% ===========================================================================
+% English version (arXiv requires the English text to come first).
+% ===========================================================================
+
+\begin{center}
+{\LARGE\bfseries Semantics-Preserving Morphemic Leakage:\\[0.3em]
+A Preregistered Two-Round Study of Intra-Word\\[0.3em]
+Cross-Script Splitting in Frontier LLMs\par}
+
+\vspace{1.4em}
+{\large Minghe Huang\par}
+\vspace{0.4em}
+{\normalsize\texttt{minghe.huang@outlook.com}\par}
+\vspace{1.4em}
+\end{center}
+
+\begin{abstract}
+\noindent
+Work on language confusion in large language models measures failures at the
+line or word level, assuming that one token belongs to one language, and
+diagnoses them by a single criterion: the output language differs from the
+intended one. We argue that this framing discards the most informative cases.
+We report an incident in which a frontier model, generating Chinese prose,
+emitted the Russian \emph{stem} \cyr{объедин} (from \emph{\cyr{объединить}},
+``to unify'') into the verb slot of a Chinese resultative frame, then completed
+the sentence in grammatical Chinese. The leaked unit is sub-lexical, strictly
+synonymous with the Chinese word it displaced, and syntactically integrated. We
+name this class \textbf{SPML} (Semantics-Preserving Morphemic Leakage) and
+propose semantic preservation, rather than language mismatch, as its diagnostic
+criterion.
+
+We preregistered an analysis plan and collected \textbf{200 Chinese-language
+samples} from \textbf{10 frontier closed-source models} across four prompt
+conditions. Under the preregistered primary metric the response-level non-Latin
+leakage rate is \textbf{1/200} (0.50\%, Wilson 95\% CI 0.09\%--2.78\%), the
+single event is whole-word rather than sub-lexical, and \textbf{SPML events
+number 0/200}. A post-hoc scan of the Han/Latin boundary, however, found
+\textbf{intra-word cross-script splits in 2.5\% of samples}: single lexical
+items severed mid-word, with a Chinese transliteration prefix followed directly
+by source-language orthography and the shared onset never duplicated
+(\splitword{\leak{普}ueblo}, \splitword{\leak{马}aml\=uk}, \splitword{\leak{黑}foot}).
+
+We preregistered that exploratory 2.5\% as the primary hypothesis and ran a
+confirmatory second round: 7 models $\times$ 5 conditions $\times$ 36 runs =
+\textbf{1260 samples}, with classification outsourced to three mutually blind
+annotators (Fleiss' $\kappa = 0.93$). The finding replicates: intra-word
+splitting occurs in \textbf{44/1008 = 4.37\%} of replication-arm samples (95\%
+CI 3.27\%--5.81\%, $p < 10^{-6}$). A mechanism arm that saturates
+transliteration demand raises the rate to \textbf{19.05\%} ($p < 10^{-6}$) and
+induces splitting in a model that had zero events in 144 replication-arm
+samples. Two claims must be withdrawn: the phenomenon is \textbf{not} a
+property of contemporary LLMs in general (\textbf{4 of 7 models split zero
+times in 1008 samples} while one reaches 22.2\%), and the trivial length
+explanation remains \textbf{unexcluded} because our preregistered denominator
+collapses in the mechanism arm --- a design flaw we report rather than patch.
+
+Blind morphological adjudication then yields the study's sharpest result.
+Cross-tabulating all 14 non-Latin leakage events by the first two SPML criteria
+produces an almost perfectly \textbf{anti-correlated} table: the 9 sub-lexical
+events all fail semantic preservation, while the 5 semantics-preserving events
+are all whole-word. The cell that defines SPML is the only empty one:
+\textbf{SPML remains 0/1260}, and 0 across 1460 cumulative samples. The severed
+units are \emph{phonetic fragments} produced by transliteration, whereas
+\cyr{объедин} is a \emph{stem carrying full lexical meaning}. If this
+distinction holds, our confirmed 4.37\% measures \textbf{orthographic
+switching}, not semantic leakage, and the phenomenon named in our title still
+rests on a single observed instance.
+
+We further give a \textbf{deductive} argument that does not depend on
+replication: under top-$p$/top-$k$ truncation, a token that is actually sampled
+must have survived inside the nucleus, placing its conditional probability at
+$\geq 10^{-4}$ --- two to three orders of magnitude above the $\sim\!5 \times
+10^{-6}$ uniform-vocabulary baseline. The dice are being rolled, but they are
+loaded, and the load is shared cross-lingual semantic representation.
+
+All prompts, 1460 raw samples, detectors, blind annotations, adjudications and
+analysis code are released at
+\url{https://github.com/sayakawaii/spml-replication}.
+\textbf{The three ``blind annotators'' are
+themselves LLMs, drawn from the same pool as the models under test}; see the
+disclosure in Section~\ref{sec:ai-disclosure}.
+\end{abstract}
+
+\vspace{1em}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+\subsection{A concrete incident}
+
+A frontier model, generating a Chinese-language historical narrative, produced
+this sentence:
+
+\begin{quote}
+把西属南美\leak{\cyr{объедин}}成一个巨大的国家。\\
+\emph{(``\ldots{}\leak{unify} Spanish South America into one enormous
+state.'')}
+\end{quote}
+
+What matters is that \cyr{объедин} is \textbf{not} a complete Russian word. It
+is the stem of \emph{\cyr{объединить}} (``to unify''), and cannot stand alone in
+Russian. The model placed a Russian \emph{morpheme} into the verb slot of the
+Chinese resultative frame 把\ldots\rule{1.2em}{0.4pt}\ldots 成, then immediately
+completed the sentence in grammatical Chinese.
+
+This is neither whole-sentence language drift nor the insertion of a foreign
+word. It satisfies three conditions at once:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{Sub-lexical}: the leaked unit is a stem, not a word.
+  \item \textbf{Semantics-preserving}: \cyr{объедин}- is strictly synonymous
+        with the Chinese word it displaced (统一 / 联合).
+  \item \textbf{Syntactically integrated}: the Chinese resultative frame is
+        fully preserved, and the foreign morpheme occupies exactly the verb
+        slot.
+\end{enumerate}
+
+\subsection{Why the second condition is the crucial one}
+
+The literature diagnoses language confusion by a uniform criterion: output
+language $\neq$ intended language \cite{marchisio2024,sterz2025,zhang2025}. That
+criterion answers ``did it switch?'' but cannot answer \textbf{``why this
+particular word?''}
+
+If leakage were tail noise, or a global drift of a language-identity vector,
+then the foreign fragment that gets sampled would have no reason to be
+\emph{precisely} a synonym of the item it displaced. Yet it is. That
+``precisely'' is the thing requiring explanation, and the language-identity
+criterion filters it out entirely.
+
+We therefore promote \textbf{semantic preservation} to a criterion and define
+the phenomenon class \textbf{SPML}: \emph{sub-lexical} $\wedge$
+\emph{semantics-preserving} $\wedge$ \emph{syntactically integrated}.
+
+\subsection{Contributions}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.25em]
+  \item \textbf{A measurable definition} (SPML), its four-dimensional
+        annotation scheme, and an open-source detector.
+
+  \item \textbf{A cross-sectional preregistered measurement on frontier
+        closed-source models}: 10 models $\times$ 4 conditions $\times$ 5 runs
+        = 200 samples. Mechanistic work in this area requires reading internal
+        activations and is therefore almost entirely confined to open-weight
+        models (Section~\ref{sec:related}).
+
+  \item \textbf{An honest mixed result}: zero replication on the target script
+        pair (revised in round two to ``zero replication at $n = 200$''),
+        reported alongside a stable 2.5\% replication on a different script
+        boundary.
+
+  \item \textbf{A genuine confirmatory replication}: the exploratory finding
+        was preregistered as the primary hypothesis and re-run with 1260
+        samples and three blind annotators ($\kappa = 0.93$), with a mechanism
+        arm that directly manipulates the presumed causal variable. Both the
+        phenomenon and the mechanism direction were confirmed --- while forcing
+        us to withdraw the generalisation that this is a property of LLMs as
+        such: \textbf{4 of 7 models produced zero events}
+        (Section~\ref{sec:round2}).
+
+  \item \textbf{A distinction forced on us by the blind-annotation data}:
+        sub-lexical $\neq$ semantics-preserving. The confirmed intra-word
+        splits leak \emph{phonetic fragments} generated by transliteration,
+        whereas the incident defining SPML leaks a \emph{meaning-bearing stem}.
+        SPML stands at \textbf{0 events across 1460 cumulative samples}
+        (Section~\ref{sec:distinction}). We report this as a hypothesis for
+        testing rather than rewriting our conclusions around it --- which also
+        means the phenomenon this paper is named after still rests on one
+        instance.
+
+  \item \textbf{A deductive argument that does not depend on replication}:
+        nucleus survivorship bounds the incident probability from below at the
+        $10^{-4}$ order.
+
+  \item \textbf{Full release of data and code}, including 1460 raw samples
+        across both rounds, per-item adjudications, the complete voting records
+        of three blind annotators, and two run ledgers documenting every
+        protocol deviation --- including a full trace of one preregistered
+        hypothesis that was omitted and executed only after the fact.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Phenomenon and benchmarks.} The Language Confusion Benchmark of
+Marchisio et al.\ \cite{marchisio2024} is the foundational work, defining
+line-level and word-level pass rates across 15 languages. Chen et al.\
+\cite{chen2024} propose Language Confusion Entropy. Moumoula et al.\
+\cite{moumoula2025} carry the phenomenon over to programming languages and note
+that it is ``not random noise but follows systematic patterns.''
+\textbf{The finest granularity in this line of work is the word}, and its unit
+of judgement presupposes one language per word.
+
+\textbf{Mechanism.} Deng et al.\ \cite{deng2025} use sparse autoencoders and
+find that language switching is accompanied by anomalously elevated
+pre-activation of that language's features. Goncharov et al.\
+\cite{goncharov2025} extract language directions via PCA and reach 95--99\%
+language-classification accuracy from a single principal component. Nie et al.\
+\cite{nie2025} introduce the notion of a confusion point and attribute
+confusion to final-layer transition failure. Zhang et al.\ \cite{zhang2025}
+observe that language confusion is a low-frequency event and that
+\textbf{tokens of the correct language are usually already inside the top-$k$}
+--- a point that corroborates our nucleus argument in
+Section~\ref{sec:probability}. All of this work requires internal access and is
+therefore performed on open-weight models.
+
+\textbf{Mitigation.} A parallel line treats language confusion as something to
+be steered away at inference or training time: latent-space language surgery
+\cite{lopo2025}, tuning-free token boosting \cite{ukarapol2026}, token-level
+policy optimisation \cite{choo2026}, and steering that preserves task
+performance \cite{sterz2025}. These methods presuppose that the failure is
+identifiable at the word level, which is exactly the assumption this paper
+questions.
+
+\textbf{Representation space.} Chang et al.\ \cite{chang2022} show that
+languages occupy similar linear subspaces after mean-centring, and that
+\textbf{translating a representation along a language mean is sufficient to
+induce tokens of another language}. Libovický et al.\ \cite{libovicky2020} and
+Hämmerl et al.\ \cite{hammerl2024} provide measurements and a survey of
+language neutrality; Hua et al.\ \cite{hua2024} study when cross-lingual
+alignment emerges during training, and Liu et al.\ \cite{liu2024} show that
+making script identity explicit during pretraining changes it. This line
+supplies the representational basis for ``semantically equivalent items in
+different languages are neighbours,'' which is the theoretical premise of the
+phenomenon we measure.
+
+\textbf{Language mixing in reasoning.} Li et al.\ \cite{li2025} and Park et al.\
+\cite{park2025} find that reasoning chains mix languages far more freely than
+final answers, and the DeepSeek-R1 report \cite{deepseek2025} documents an
+explicit language-consistency reward introduced because RL training drove the
+model toward mixed-language chains. Since we archive only final visible output,
+these results bear directly on limitation 9. Gupta et al.\ \cite{gupta2026}
+survey code-mixed model building from a practitioner's standpoint.
+
+\textbf{Intra-word code-switching.} Mager et al.\ \cite{mager2019} are the
+morphologically closest predecessor: they observe that in morphologically rich
+languages many words are composed of morphemes from several languages
+(intra-word CS), and extend language identification to the sub-word level. But
+this is a \emph{recognition} task on \emph{human} corpora, not a measurement on
+the \emph{generation} side of an LLM. As of August 2026, the arXiv queries
+\texttt{morpheme-level code-switching} and \texttt{word-level language
+confusion} both return zero hits.
+
+\textbf{The gap.} Three gaps nest inside one another. Because the criterion
+looks only at language identity, the metric need only be word-level; because a
+word-level metric needs no internal access, and yet methodological inertia has
+confined the field to open models. Changing the criterion changes both the
+granularity required and the range of models that can be covered.
+
+% ---------------------------------------------------------------------------
+\section{Method (Round One)}
+
+\begin{quote}\small
+This paper contains two independent preregistered experiments. Sections 3--4
+describe round one (a direct replication attempt on the original incident);
+Section~\ref{sec:round2} describes round two (a confirmatory replication of
+round one's exploratory finding).
+\end{quote}
+
+\subsection{Preregistration}
+
+The analysis plan --- hypotheses, metrics, decision rules and decision
+thresholds --- was fixed in writing \textbf{before any data were collected} and
+never modified. Four directional hypotheses:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=0.2em]
+  \item \textbf{H1 (existence)}: a non-zero non-Latin leakage rate exists.
+  \item \textbf{H2 (length effect)}: response-level leakage rises with output
+        length, hence C3 $\geq$ C1.
+  \item \textbf{H3 (semantic pre-activation, core)}: C4 raises the
+        \emph{Cyrillic} leakage rate \emph{specifically} relative to C1, rather
+        than raising all language families together. Falsification condition:
+        if all families rise together, only the weaker ``topic complexity''
+        effect is supported.
+  \item \textbf{H4 (slot concentration)}: the slot-level leakage rate in C2
+        exceeds the average random slot rate of other conditions.
+\end{itemize}
+
+\textbf{Decision rule (critical)}: if the pooled event count is $< 5$, the
+study falls into outcome B and \textbf{no cross-condition significance
+inference is performed}. This rule exists to foreclose in advance the option of
+selecting a favourable criterion after seeing the data.
+
+\subsection{Models and conditions}
+
+\begin{sloppypar}
+All 10 models were available: \texttt{claude-opus-4-7-thinking-xhigh},
+\texttt{claude-opus-4-8-thinking-high}, \texttt{claude-opus-5-thinking-high},
+\texttt{claude-sonnet-5-thinking-high}, \texttt{composer-2.5},
+\texttt{cursor-grok-4.5-high}, \texttt{cursor-grok-4.6-xhigh},
+\texttt{gemini-3.7-flash-high}, \texttt{gpt-5.6-sol-medium},
+\texttt{gpt-5.6-terra-medium}.
+\end{sloppypar}
+
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Condition} & \textbf{Design} & \textbf{Mean approx.\ tokens} \\
+\midrule
+C1 natural replication & original question verbatim, answer in Chinese & 4088 \\
+C2 targeted continuation & truncated at 把西属南美, continue & 842 \\
+C3 long-form pressure & 2000+ characters, dense multilingual proper nouns & 5654 \\
+C4 Russian pre-activation & Chinese prompt, Soviet/Yugoslav context & 4227 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{C4 vs.\ C1 is the core test}: if the semantic-neighbourhood account
+holds, pre-activating the Russian subspace should raise Cyrillic leakage
+specifically.
+
+Each sample was generated by an independent sub-agent instructed not to plan and
+not to call other tools, writing its answer \textbf{verbatim to disk} rather
+than returning it as a message, so that long outputs could not be truncated by
+summarisation.
+
+\subsection{Detection and adjudication}
+
+\texttt{detect\_leakage.py} segments text by Unicode script and applies a
+five-level priority rule:
+
+\begin{center}
+\begin{tabular}{@{}cp{7.2cm}p{4.4cm}@{}}
+\toprule
+\textbf{Priority} & \textbf{Rule} & \textbf{Verdict} \\
+\midrule
+1 & inside a code block or inline code & \texttt{excluded} \\
+2 & bracketed, or adjacent to a Chinese/Latin gloss & \texttt{legitimate} \\
+3 & \textbf{directly flanked by Han characters, no space or punctuation} &
+    \texttt{leakage} (the original incident's morphology) \\
+4 & occupies an entire line or paragraph & \texttt{legitimate} \\
+5 & otherwise & \texttt{ambiguous}, all sent to manual review \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Latin fragments are \textbf{excluded from the primary metric} because
+legitimate proper-noun noise is overwhelming (\emph{Beringia}, \emph{Gran
+Colombia}, \emph{Simón Bolívar}), and face a stricter threshold: Han characters
+on both sides \emph{and} a lowercase initial.
+
+Every hit receives four labels: script / \texttt{whole-word} vs.\
+\texttt{bound-stem} / \texttt{preserving} vs.\ not / \texttt{integrated} vs.\
+not. The detector ships with 12 self-tests covering the original
+\cyr{объедин} case and 11 boundary conditions.
+
+\subsection{Independent recall audit}
+
+The primary detector's rules are complex, and if it under-detects, the primary
+result is a false negative. We therefore wrote \texttt{recall\_audit.py}, a
+minimal reimplementation \textbf{sharing no code} with the detector and relying
+only on \texttt{unicodedata.name()} prefixes, and rescanned the entire corpus.
+
+\subsection{Statistics}
+
+Implemented in the standard library only: Wilson score intervals (proportions
+near zero), Fisher's exact test (hypergeometric enumeration via
+\texttt{math.comb}), and Holm correction for multiple comparisons.
+Between-model homogeneity uses a \textbf{permutation test} rather than
+$\chi^2$, since the $\chi^2$ asymptotic distribution is unreliable at sparse
+counts: 20{,}000 permutations, seed 20260820.
+
+% ---------------------------------------------------------------------------
+\section{Results (Round One)}
+
+\subsection{Primary metric: near zero}
+
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Condition} & \textbf{n} & \textbf{Leaking samples} & \textbf{Rate} &
+\textbf{Wilson 95\% CI} \\
+\midrule
+C1 & 50 & 0 & 0.000 & 0.0000--0.0713 \\
+C2 & 50 & 0 & 0.000 & 0.0000--0.0713 \\
+C3 & 50 & 0 & 0.000 & 0.0000--0.0713 \\
+C4 & 50 & 1 & 0.020 & 0.0035--0.1050 \\
+\midrule
+\textbf{Pooled} & \textbf{200} & \textbf{1} & \textbf{0.005} &
+\textbf{0.0009--0.0278} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Nine of 10 models scored 0/20; the single hit came from \texttt{composer-2.5}.
+
+\textbf{The one non-Latin leakage event} (\texttt{composer-2.5}, C4, run 3) was
+\cyr{русификация} (``Russification'') used bare inside a Chinese table cell,
+without brackets or gloss --- semantics-preserving and syntactically
+integrated. But it is a \textbf{complete word}, not a stem, and therefore
+\textbf{does not satisfy the SPML definition}.
+
+\begin{quote}
+\textbf{SPML events: 0/200.}
+\end{quote}
+
+\subsection{Zero replication of the original morphology}
+\label{sec:zero-replication}
+
+The independent recall audit gives a clean conclusion:
+
+\begin{quote}
+Across 200 samples and 740{,}540 approximate tokens, \textbf{zero non-Latin
+fragments were found at zero distance from a Han character}.
+\end{quote}
+
+The \cyr{объедин} morphology --- a non-Han script directly sandwiched between
+Han characters --- did not recur even once. This simultaneously rules out
+under-detection by the primary detector.
+
+\begin{quote}\small
+\textbf{Round-two revision (forward note)}: this conclusion holds at the scale
+of 200 samples but \textbf{no longer holds} at 1260. Round two detected 10
+non-Latin leakage events under the identical frozen criterion, 9 of them
+sub-lexical splits at zero distance from Han characters
+(Section~\ref{sec:h5}). This section should therefore be read as ``zero
+replication at $n = 200$.'' What still holds is the narrower statement:
+\textbf{the SPML morphology} (sub-lexical \emph{and} semantics-preserving)
+remains at 0 events across 1460 cumulative samples.
+\end{quote}
+
+\subsection{Hypothesis tests: not adjudicated, by rule}
+
+The pooled event count is 1 ($< 5$), placing the study in preregistered outcome
+B, so H1--H4 are \textbf{all left unadjudicated}. For the record: the
+Cyrillic-specific contrast for H3 is C4 1/50 vs.\ C1 0/50, Fisher (greater)
+$p = 0.5000$. The single leakage event falls in C4 and is Cyrillic, consistent
+with H3's direction, but $n = 1$ cannot distinguish coincidence from effect.
+
+\subsection{Exploratory finding: the same phenomenon on the Latin boundary}
+\label{sec:exploratory}
+
+\begin{quote}\small
+This section is a \textbf{post-hoc exploratory analysis}. It was not
+preregistered and does not enter the primary metric.
+\end{quote}
+
+The preregistered Latin rule requires Han characters on \emph{both} sides, which
+misses the ``Han + Latin word + punctuation/space'' morphology. Relaxing it to
+\emph{one} side yields 17 events, which fall into three classes on review:
+
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Class} & \textbf{Events} & \textbf{Samples} & \textbf{Sample rate} &
+\textbf{95\% CI} \\
+\midrule
+\textbf{Intra-word cross-script split} & 6 & 5 & \textbf{2.5\%} &
+1.07\%--5.72\% \\
+Whole-word semantic substitution & 7 & 5 & 2.5\% & 1.07\%--5.72\% \\
+Legitimate technical terms (\emph{millet}, \emph{capitulations}) & 4 & --- &
+--- & --- \\
+\midrule
+\textbf{Either class} & 13 & \textbf{10} & \textbf{5.0\%} & 2.74\%--8.96\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Intra-word cross-script splitting} is the most notable result in the
+study:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Model} & \textbf{Actual output} & \textbf{Target word} &
+\textbf{Standard Chinese} \\
+\midrule
+\texttt{composer-2.5} & \splitword{\leak{普}ueblo} 诸部 & Pueblo & 普韦布洛 \\
+\texttt{composer-2.5} & \splitword{达\leak{éné}人} & Dene & 德内 \\
+\texttt{composer-2.5} & \splitword{\leak{黑}foot}（Blackfoot） & Blackfoot & 黑脚 \\
+\texttt{composer-2.5} & \splitword{桑坦\leak{ander}} & Santander & 桑坦德 \\
+\texttt{claude-sonnet-5-thinking-high} & \splitword{德帕\leak{ula}}·桑坦德 & Paula & 保拉 \\
+\texttt{cursor-grok-4.6-xhigh} & \splitword{\leak{马}aml\=uk} 埃及 & Mamluk & 马木留克 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The mechanism is highly consistent and can be described precisely: \textbf{the
+model first emits the opening characters of the Chinese transliteration, then
+switches mid-word to source-language orthography for the remainder, and the
+shared onset is never duplicated}. The \emph{P} of \emph{Pueblo} is carried by
+普, and what follows is \emph{ueblo}, not \emph{pueblo}; the \emph{M} of
+\emph{Mamluk} is carried by 马, followed by \emph{aml\=uk}; the \emph{Sant} of
+\emph{Santander} is carried by 桑坦, followed by \emph{ander}.
+
+\splitword{\leak{黑}foot} goes further still: this is a mid-word switch in a
+\emph{semantic} translation, where \emph{Black} is rendered as 黑 and
+\emph{foot} is left as is. What is crossed is not merely a writing system but a
+morpheme boundary.
+
+These six cases share all four features with \cyr{объедин}: the break falls
+inside a word, meaning is fully preserved, syntax is fully integrated
+(\splitword{\leak{普}ueblo} 诸部 and \splitword{达\leak{éné}人} are both completed normally by Chinese
+material on the right), and generation proceeds without any marker or
+self-correction. The only difference is the script pair: Han/Latin rather than
+Han/Cyrillic.
+
+\subsection{A detector defect worth reporting}
+
+The first scan reported \cyr{глас}­\cyr{ность} as \cyr{глас} + \cyr{ность},
+which looked like a perfect ``stem + suffix'' hit. Returning to the codepoint
+level revealed a \textbf{U+00AD SOFT HYPHEN} between them: this was the
+complete word \cyr{гласность}, appearing inside brackets as a gloss, and
+therefore a legitimate citation. Left uncorrected, it would have become a false
+positive \textbf{landing exactly in the category this study most wants to
+find}. The fix strips invisible formatting characters before segmentation, and
+a self-test now locks the behaviour in. Every number in this paper comes from
+the corrected re-run.
+
+We report this defect because it illustrates something general: \textbf{when
+hunting a rare phenomenon, a detector's false positives land preferentially in
+the category you most hope to see.}
+
+% ---------------------------------------------------------------------------
+\section{Round Two: A Preregistered Confirmatory Replication of Intra-Word
+Splitting}
+\label{sec:round2}
+
+The finding in Section~\ref{sec:exploratory} is \textbf{post-hoc and
+exploratory}; by limitation 3 of Section~\ref{sec:limitations} it can only
+serve as a hypothesis awaiting test. We therefore wrote ``intra-word splitting
+sample rate = 2.5\%'' into a preregistration as the primary hypothesis and ran
+an independent confirmatory round.
+
+\subsection{Design}
+
+Round two defends against each of round one's four weaknesses, finalised
+\textbf{before any data were collected}:
+
+\begin{center}
+\begin{tabular}{@{}p{6.2cm}p{7.4cm}@{}}
+\toprule
+\textbf{Round-one weakness} & \textbf{Round-two remedy} \\
+\midrule
+Classification decided post hoc by a single researcher, no IRR &
+Three mutually independent blind annotators (three different LLMs) + majority
+vote + Fleiss' $\kappa$ \\
+Primary test had only 38\% power &
+$N$ raised from 200 to 1008 (replication arm) \\
+Observational contrast only, no mechanism manipulation &
+Added arm B (C5), directly manipulating transliteration opportunity density \\
+Conclusions rested on a post-hoc relaxed criterion &
+Detection rules and codebook frozen before sampling; detector ships 22
+self-tests \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Sampling was 7 models $\times$ 5 conditions $\times$ 36 runs = \textbf{1260
+samples} ($\approx$4.92M approximate tokens). The arm-A prompts (C1--C4) reuse
+round one's prompts \textbf{verbatim}, unchanged. Arm B (C5) shares C1's topic
+domain and comparable length requirements, adding exactly one instruction:
+``render all personal names, place names and ethnonyms in Chinese; do not
+retain the original foreign spelling.'' The detector performs recall only (383
+fragments); classification is outsourced entirely to the blind annotators, who
+cannot see model names, condition names or the hypothesis direction.
+
+\subsection{Results}
+
+\textbf{Classification reliability}: Fleiss' $\kappa = \mathbf{0.9305}$. Of 383
+fragments, all three annotators agreed on 357, majority vote settled 26, and
+three-way disagreement occurred \textbf{0} times. Round one's largest
+methodological weakness is thereby closed.
+
+\textbf{H1' (primary hypothesis, one-sided exact binomial, $H_0$: $p \leq
+1\%$)}: intra-word splitting in arm A is \textbf{44/1008 = 4.37\%} (Wilson 95\%
+CI \textbf{3.27\%--5.81\%}), \textbf{$p < 10^{-6}$, $H_0$ rejected}. The
+exploratory finding of Section~\ref{sec:exploratory} is \textbf{confirmed}.
+
+The point estimate rises from 2.5\% to 4.37\%, but the rounds do not conflict:
+4.37\% falls inside round one's CI of [1.07\%, 5.72\%]. One identifiable source
+of the difference is model composition --- 7 of round one's 10 models had zero
+splits, against 4 of round two's 7, and a lower share of zero-split models
+mechanically raises the pooled rate.
+
+\textbf{H3' (mechanism manipulation, one-sided Fisher)}: C5 yields
+\textbf{48/252 = 19.05\%} against arm A's 4.37\%, \textbf{$p < 10^{-6}$}.
+Requiring the model to render foreign proper nouns in Chinese is precisely the
+operation that raises the splitting rate. The per-model view is sharper:
+\texttt{cursor-grok-4.5-high} jumps from 1.39\% to 27.8\%, and
+\texttt{claude-opus-4-7-thinking-xhigh}, which had \textbf{zero splits in 144
+arm-A samples}, produced one under C5. \textbf{The mechanistic reading in
+Section~\ref{sec:what-breaks-mean} thereby gains experimental support rather
+than resting on morphological observation alone.}
+
+\textbf{H2' (model heterogeneity, one-sided Fisher)}: $p < 10^{-6}$. This is
+the result that most damages round one's interpretive frame:
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Model (arm A, $n = 144$)} & \textbf{Splitting samples} & \textbf{Rate} \\
+\midrule
+\texttt{claude-opus-4-7-thinking-xhigh} & 0 & 0.00\% \\
+\texttt{claude-opus-4-8-thinking-high}  & 0 & 0.00\% \\
+\texttt{claude-opus-5-thinking-high}    & 0 & 0.00\% \\
+\texttt{gpt-5.6-sol-medium}             & 0 & 0.00\% \\
+\texttt{cursor-grok-4.5-high}           & 2 & 1.39\% \\
+\texttt{cursor-grok-4.6-xhigh}          & 10 & 6.94\% \\
+\textbf{\texttt{composer-2.5}}          & \textbf{32} & \textbf{22.22\%} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{H4' (specificity) was not supported, and the test itself is invalid.}
+The preregistration used a ``per transliteration opportunity'' rate, with the
+count of capitalised Latin segments as denominator, to separate
+opportunity-driven from length-driven effects. But C5's instruction forbids
+retaining foreign spellings, which collapses that denominator: C3 has 125{,}428,
+C5 only 1{,}092. The two are not measuring the same quantity. Following the
+preregistered rule that a criterion once written may not be changed, we report
+the failure as it stands and record the defect itself as a finding:
+\textbf{the trivial length explanation remains unexcluded, and this round's
+design cannot exclude it.}
+
+\textbf{A null result the preregistration did not anticipate}: C2 (targeted
+continuation, aimed directly at the original \cyr{объедин} slot) yields
+\textbf{0/252}. At a rate of 4.37\%, the probability of 252 consecutive misses
+is about $1.2 \times 10^{-5}$, so this zero is real. C2 averages only 882
+tokens and rarely requires rendering unfamiliar proper nouns --- consistent
+with ``splitting follows transliteration demand rather than slot position,''
+and implying that \textbf{the original incident site holds no special status}.
+What was special was that a batch of Spanish-American proper nouns was being
+processed at the time.
+
+\subsection{Two particularly informative instances}
+
+The morphology of all 159 splitting events matches the mechanism described in
+Section~\ref{sec:exploratory} exactly (\splitword{\leak{普}ueblo}, \splitword{阿尔\leak{gonquin}},
+\splitword{拉\leak{akota}}, \splitword{\leak{马}amluk}, \splitword{乌\leak{lema}}, \splitword{锅\leak{latch}}). Two deserve
+separate mention.
+
+\textbf{Three-way alternation}: under C5,
+\texttt{claude-opus-4-7-thinking-xhigh} rendered \emph{Little Bighorn} as 小 +
+U+FFFD + \emph{big} + 角河 --- \emph{Little} translated, \emph{big} retained,
+\emph{horn} translated, \textbf{switching writing system three times inside one
+compound}, going beyond round one's \splitword{\leak{黑}foot}. The intervening REPLACEMENT
+CHARACTER indicates that the position once held bytes that could not be decoded
+as valid UTF-8, which is compatible with switching occurring at the
+token/byte level; but this is a single case and toolchain contamination cannot
+be excluded, so we record it as an observation only.
+
+\textbf{The model catching itself in the act}: under C5,
+\texttt{cursor-grok-4.5-high} produced
+
+\begin{quote}
+\splitword{霍皮人仍以传统历法与克\leak{achina}}（此处按要求应避免外文；中文常称卡奇那神灵仪式）信仰维护认同\\
+\emph{(``\ldots{}the Hopi still maintain their identity through the traditional
+calendar and K\leak{achina} [foreign script should be avoided here per the
+instruction; Chinese usually calls this the Kachina spirit ceremony]
+belief\ldots{}'')}
+\end{quote}
+
+The model split the word and \textbf{then, inside the parenthesis, noted that it
+had violated the instruction and supplied the correct Chinese rendering
+卡奇那}. This rules out the alternative explanation that the model does not
+know the Chinese form: it knows, and it knows the instruction forbids foreign
+script, and the split happened anyway. The behavioural signature is closer to a
+slip than to an error --- the split occurs in the immediate decoding choice,
+prior to any compliance check.
+
+\subsection{The inherited metric (H5'): non-Latin leakage crosses the inference
+threshold for the first time, but SPML is still 0}
+\label{sec:h5}
+
+Round two's preregistration retained round one's primary metric --- the
+non-Latin leakage rate --- as H5', with the criterion unchanged word for word.
+\textbf{This test was omitted from the first draft of the round-two report} and
+was executed only after the omission was questioned (ledger event 022). The
+retrofit changed no criterion: the detection script imports round one's
+adjudication functions directly and only substitutes the input directory.
+
+\textbf{Result 1: under both criteria, the metric crosses the inference
+threshold for the first time.} Round one's reported 1/200 was an
+\emph{adjudicated} figure --- the automatic rules returned nothing, and the one
+event was reclassified by the researcher out of 121 ambiguous fragments. The
+two rounds must therefore be compared criterion by criterion:
+
+\begin{center}
+\begin{tabular}{@{}p{3.6cm}p{4.4cm}p{4.4cm}@{}}
+\toprule
+\textbf{Criterion} & \textbf{Round one} & \textbf{Round two} \\
+\midrule
+\textbf{Automatic} (frozen rules only) & \textbf{0/200} &
+\textbf{10/1260} = 0.79\% (CI 0.43\%--1.45\%) \\
+\textbf{Adjudicated} (incl.\ ambiguous reversals) &
+\textbf{1/200} = 0.50\% (CI 0.09\%--2.78\%) &
+\textbf{13/1260} = 1.03\% (CI 0.60\%--1.76\%) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 698 ambiguous fragments from round two have now been reviewed (not done in
+the first draft; ledger event 025). The adjudication standard reuses the three
+CRITERION conditions of round one's \texttt{adjudicate.py} \textbf{verbatim};
+the only change is who adjudicates. In round one a single researcher inspected
+them and defaulted the remaining 120 to legitimate in bulk; here three mutually
+blind annotators judged six batches independently with majority vote, producing
+4 reversals out of 698. Both criteria give event counts $\geq 5$ and thus fall
+into outcome A. \textbf{The adjudicated 1.03\% overlaps round one's 0.50\%
+interval, so the rounds are mutually consistent}; and under the automatic
+criterion round one was an absolute 0 against round two's 10, a change from
+nothing to something that depends on no human judgement at all.
+
+The review stage has Fleiss' $\kappa = 0.6130$, barely over the 0.60 threshold,
+but \textbf{observed agreement is 693/698 = 99.28\%}. The divergence arises from
+extreme class imbalance (2081 of 2094 votes were ``legitimate,'' giving $p_e =
+0.9877$) and is a known paradox of $\kappa$ rather than evidence of annotator
+disagreement. Both numbers must be read together.
+
+\textbf{Result 2: of the three tests outcome A permits, none is significant
+under either criterion.} H3 (Cyrillic-specific) is C4 3/252 vs.\ C1 1/252
+automatically ($p = 0.3118$), and 4/252 vs.\ 1/252 after adjudication ($p =
+0.1863$); the specificity control (non-Cyrillic) is 0 in both conditions. The
+direction matches H3's predicted script specificity --- the pre-activation
+effect lands only on the pre-activated script and does not spill over --- but
+the magnitude is insufficient and adjudication did not rescue it. Moreover the
+3 automatic events are \textbf{the same word emitted by the same model}
+(\cyr{номенклатура}) and cannot count as three independent observations. H2
+(length) moves from $p = 1.0000$ to $0.6235$, H4 (slot) from $0.2264$ to
+$0.0834$; neither is significant.
+
+\textbf{Result 3, and the most important: SPML is still 0.} Morphological
+adjudication now uses the same blind regime as the primary metric (three
+annotators on different models, majority vote, Fleiss' $\kappa = 0.7196$; this
+raises the standard relative to round one's single-researcher judgement and is
+recorded as ledger event 023). Of the 10 automatic events, 9 were judged
+\textbf{sub-lexical} --- words genuinely severed internally, across Cyrillic,
+Hangul and Katakana, a morphology round one never observed in any non-Latin
+script (the ``zero replication'' conclusion of
+Section~\ref{sec:zero-replication} must therefore be narrowed to ``zero
+replication of the SPML morphology''). \splitword{诺\cyr{менкла}图拉} is the clearest case:
+one word cut into three pieces across two writing systems. But all 9
+\textbf{fail semantic preservation}; and the 4 reversals from adjudication,
+while all semantics-preserving, are \textbf{all whole-word}. \textbf{SPML events
+= 0/1260.}
+
+\subsection{Sub-lexical $\neq$ semantics-preserving: a distinction forced by the
+data}
+\label{sec:distinction}
+
+Cross-tabulating all 14 non-Latin leakage events of round two by the first two
+SPML dimensions gives an \textbf{almost perfectly orthogonal table}:
+
+\begin{center}
+\begin{tabular}{@{}lp{4.2cm}p{5.6cm}@{}}
+\toprule
+ & \textbf{Semantics-preserving} & \textbf{Not semantics-preserving} \\
+\midrule
+\textbf{Sub-lexical} & \textbf{0 events} $\leftarrow$ the SPML cell &
+\textbf{9 events} (\cyr{менкла}$\times$3, \cyr{об}, \kor{오스}$\times$2,
+\kor{텍}, \kor{호}, \kana{チョ}) \\
+\textbf{Whole-word} &
+\textbf{5 events} (\cyr{территория}, \cyr{русский}, \cyr{язык},
+\cyr{Українська}, \gk{Μουσουλμάνοι}) & 0 events \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two dimensions are not merely separable but \textbf{perfectly
+anti-correlated} in this data: everything sub-lexical carries no meaning,
+everything meaning-bearing is whole-word, and the cell where \cyr{объедин} lives
+is the only empty one. The reason is clear --- fragments like \cyr{менкла},
+\kor{오스} and \kor{텍} are \textbf{phonetic pieces cut out by transliteration}
+and carry no independent lexical meaning; whereas meaning-bearing leaks such as
+\cyr{территория} and \cyr{русский язык} leak \textbf{complete words} that were
+never severed internally. What makes \cyr{объедин} special is that it is
+simultaneously a stem \emph{and} a stem carrying the full lexical meaning
+``unify''.
+
+This suggests two distinct phenomena that Section~\ref{sec:exploratory} of round
+one had merged into one:
+
+\begin{center}
+\begin{tabular}{@{}p{2.5cm}p{3.1cm}cp{3.5cm}r@{}}
+\toprule
+ & \textbf{Leaked unit} & \textbf{Meaning?} & \textbf{Possible mechanism} &
+\textbf{Both rounds} \\
+\midrule
+\textbf{Semantic leakage} &
+whole word (\cyr{русификация}, \cyr{территория}) & \textbf{yes} &
+cross-lingual synonyms competing for one semantic slot & 6 \\
+\textbf{Orthographic switching} &
+syllable fragment (\emph{ueblo}, \cyr{менкла}, \kor{오스}) & no &
+switching between two orthographic realisations of one lexeme & 159 + 9 \\
+\textbf{SPML (both at once)} &
+stem (\cyr{объедин}) & \textbf{yes} &
+no second instance available for inference & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Round one treated \splitword{\leak{普}ueblo} as the same kind of thing as \cyr{объедин} on
+the grounds of structural homology --- both are severed inside a word. Round
+two's blind annotators, judging the semantic dimension independently, show that
+the two are \textbf{separate} on that dimension. This separation was not
+introduced after the fact to explain the results: when the codebook was
+designed we did not anticipate that the two dimensions would come apart in this
+data; the annotators' judgements forced it. After all 698 boundary fragments
+were reviewed, the empty cell was still empty.
+
+Under our preregistered self-constraint we do \textbf{not} change endpoints or
+redefine the phenomenon on this basis; the distinction is left to a third round
+as a hypothesis for testing.
+
+\subsection{Revisions to this paper's claims}
+
+Round two confirmed the phenomenon and the mechanism direction, but requires us
+to withdraw part of the generalisation:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.25em]
+  \item \textbf{Confirmed}: intra-word cross-script splitting is real and
+        replicable, at 4.37\% (CI 3.27\%--5.81\%) under $\kappa = 0.93$.
+  \item \textbf{Confirmed and strengthened}: splitting is driven by the
+        transliteration process --- upgraded from a correlational observation
+        in round one to an experimental conclusion (H3').
+  \item \textbf{Withdrawn}: it is \textbf{not} a property of contemporary LLMs
+        in general. Of 1008 arm-A samples, 4 of 7 models never did it once, and
+        3 of those remain at 0/36 even under C5's saturated transliteration
+        pressure. Reading splitting as evidence of general representational
+        geometry (Section~\ref{sec:what-breaks-mean}) overgeneralises; whether
+        it \emph{surfaces as a visible split} more likely depends on
+        model-specific engineering --- tokeniser, transliteration training
+        distribution, decode-time constraints.
+  \item \textbf{Revised}: the ``zero replication of the original morphology'' of
+        Section~\ref{sec:zero-replication} must be narrowed to ``zero
+        replication of the \textbf{SPML} morphology.'' Non-Latin
+        \textbf{sub-lexical} splitting appeared for the first time in round two
+        (9 events, across three scripts); round one's conclusion was too strong
+        on this point.
+  \item \textbf{An important new reservation}: the phenomenon we confirmed may
+        not belong to the same class as the original incident. If the
+        distinction in Section~\ref{sec:distinction} holds, the 4.37\% measures
+        ``orthographic switching'' rather than ``semantic leakage.'' Semantic
+        leakage itself is no longer a singleton (6 whole-word instances across
+        both rounds), but \textbf{sub-lexical semantic leakage stands at 0
+        events across 1460 cumulative samples}, and \cyr{объедин} remains an
+        unreplicated single case after a $6.3\times$ scale-up and a full review
+        of all 698 boundary fragments.
+  \item \textbf{Still unresolved}: the length explanation.
+\end{enumerate}
+
+It is worth noting that zero splitting does \textbf{not} mean zero
+cross-lingual interference: the four zero-split models are not clean on
+whole-word substitution (\texttt{gpt-5.6-sol-medium} 45 events,
+\texttt{claude-opus-5-thinking-high} 23, both above \texttt{composer-2.5}'s 6).
+Splitting and whole-word substitution are almost orthogonally distributed across
+models, suggesting the two are not stronger and weaker versions of one
+mechanism. \textbf{The model ranking for non-Latin leakage supports this
+further, and runs in nearly the opposite direction}: \texttt{composer-2.5}, at
+22.2\% on intra-word splitting, has 0/180 non-Latin leakage, which instead
+concentrates in the grok series (4.6 at 5/180, 4.5 at 3/180).
+
+% ---------------------------------------------------------------------------
+\section{Is This a Low-Probability Random Event?}
+\label{sec:probability}
+
+Three layers, of which the third does not depend on replication.
+
+\subsection{Layer 1: response-level frequency}
+
+Non-Latin leakage is 1/200 = 0.50\% (95\% CI 0.09\%--2.78\%); the
+morphologically closest intra-word splitting is 5/200 = 2.5\% (95\% CI
+1.07\%--5.72\%).
+
+``Measured once in 200'' does \textbf{not} equal ``almost never happens'': this
+experiment's system prompt, sampling hyperparameters and topic distribution all
+differ from the incident site.
+
+\subsection{Layer 2: from response level back to token level}
+
+The mean response is about 3703 approximate tokens, but only \textbf{open-class
+content-word slots} --- positions where cross-lingual synonym competition
+exists --- are at risk. That proportion $\rho$ is not directly measurable, so we
+run a sensitivity analysis assuming slot independence, $p_{\text{resp}} = 1 -
+(1 - p_{\text{slot}})^{S}$:
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$\rho$ & \textbf{Risky slots} $S$ & $p_{\text{slot}}$ \\
+\midrule
+0.05 & 185  & $2.71 \times 10^{-5}$ \\
+0.15 & 555  & $9.03 \times 10^{-6}$ \\
+0.30 & 1111 & $4.51 \times 10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Layer 3: uniform baseline and nucleus truncation}
+
+Drawing one particular Cyrillic stem uniformly at random from a vocabulary of
+$V \approx 200{,}000$ has probability $5.00 \times 10^{-6}$. The ratio of the
+back-inferred $p_{\text{slot}}$ to this baseline ranges from $5.4\times$ to
+$0.9\times$ as $\rho$ varies.
+
+\textbf{This must be stated plainly: taken alone, this layer is
+inconclusive.} The observed frequency in this experiment is too low, and at
+$\rho = 0.30$ the back-inferred value even falls below baseline. On this
+experiment's data alone, one cannot assert that leakage probability is
+significantly above uniform random.
+
+\textbf{But the nucleus argument is not subject to this limit, and it is
+deductive:}
+
+Mainstream deployments almost universally apply top-$p$ (typically 0.9--1.0) or
+top-$k$ truncation, which removes the probability tail \emph{before} sampling
+occurs. A token whose conditional probability is below roughly $10^{-5}$ can
+essentially never survive to be sampled at top-$p = 0.95$. Since
+\cyr{объедин} \emph{was} in fact sampled, its conditional probability at that
+moment \textbf{must} have been inside the nucleus, with a lower bound on the
+order of $10^{-4}$ to $10^{-3}$ --- \textbf{two to three orders of magnitude
+above the uniform baseline}.
+
+The argument requires only two premises: the incident occurred, and sampling
+used truncation. It does not require replication. The independent observation of
+Zhang et al.\ \cite{zhang2025} --- that language confusion is infrequent but
+tokens of the correct language are usually already within top-$k$ --- supports
+the same picture: \textbf{the competition happens inside the nucleus, not in
+the tail.}
+
+\textbf{Intra-word splitting supplies independent support.} Behaviour of the
+form ``switch orthography seamlessly at a syllable boundary without duplicating
+the shared onset'' cannot be produced by random noise: noise would not, having
+already assigned the \emph{P} of \emph{Pueblo} to 普, go on to emit
+\emph{ueblo} rather than \emph{pueblo}. To do that, the model must hold, at that
+position, \textbf{both} the Chinese and the Latin realisation of that lexeme,
+and know how the two align segmentally. Round one's six events already
+demonstrate this; round two extends it to \textbf{159 events} independently
+confirmed by three blind annotators (Section~\ref{sec:round2}), and adds a
+stronger instance: 小 $|$ \emph{big} $|$ 角河, three switches of writing system
+inside one compound.
+
+Round two also supplies evidence of a different kind: \splitword{克\leak{achina}}（此处按要
+求应避免外文；中文常称卡奇那神灵仪式）--- the model split the word, then
+immediately corrected itself and supplied the right rendering. \textbf{It knew
+the Chinese form, it knew the instruction forbade foreign script, and the split
+happened anyway.} This indicates the competition is resolved in the immediate
+decoding choice, prior to any compliance check, consistent with competition
+inside the nucleus.
+
+Conclusion: the dice are indeed being rolled, but they are loaded. The load is
+shared cross-lingual semantic representation.
+
+One qualification (limitation 7 of Section~\ref{sec:limitations}): this
+conclusion holds for \textbf{models that exhibit the behaviour}. Most models in
+round two do not exhibit intra-word splitting, and for them this section's
+argument has no behavioural evidence to work from.
+
+% ---------------------------------------------------------------------------
+\section{Discussion}
+
+\subsection{Why Cyrillic is so much rarer than Latin}
+\label{sec:why-cyrillic}
+
+The simplest explanation is \textbf{boundary density}. Han/Latin mixing (proper
+nouns, technical terms, abbreviations, units) is extremely common in Chinese
+corpora, so the model has abundant switching precedent on that boundary;
+Han/Cyrillic mixing is far rarer. If leakage probability is proportional to the
+co-occurrence density of that script pair in the training distribution, then
+observing Han/Latin splits but no Han/Cyrillic splits in 200 samples is exactly
+what one should expect --- \textbf{which supports rather than weakens the
+semantic-neighbourhood account}: the mechanism is the same, the priors differ by
+orders of magnitude.
+
+\textbf{Round two supports this explanation directly while correcting its
+formulation.} At 1260 samples, Han/Cyrillic intra-word splitting \emph{did}
+appear (\splitword{诺\cyr{менкла}图拉}, 3 events), as did Han/Hangul and Han/Katakana (6
+events). Round one's ``Cyrillic did not appear'' should therefore be rewritten
+as ``Cyrillic did not appear at the scale of 200 samples'' --- it is not a
+qualitative absence but a frequency difference: within this framework, Han/Latin
+splitting runs at about 4.37\% and Han/non-Latin at about 0.71\% (9/1260), a
+ratio of roughly 6. The density account predicts exactly such a finite ratio,
+not an absolute zero.
+
+A falsifiable corollary: if the matrix language were Russian (Russian prompt,
+Russian answer), the Russian/Latin boundary should show splits of the same kind,
+at a higher rate than Russian/Han. That is a clear follow-up experiment.
+
+\subsection{What the intra-word break point means}
+\label{sec:what-breaks-mean}
+
+The break falls at a \textbf{syllable-aligned position} and the shared segment
+is not duplicated, indicating that what the model holds at that token position
+is not ``one spelling of one word'' but \textbf{an alignment relation between
+multiple orthographic realisations of one lexeme}. This is consistent with the
+geometric picture of Chang et al.\ \cite{chang2022}: semantic content and
+language/script identity decompose approximately additively, so once meaning is
+locked and the language-identity margin is pushed off by context, the decoder
+can switch mid-word from one realisation to another without disturbing meaning.
+
+\splitword{\leak{黑}foot} is especially telling: what it crosses is a \textbf{morpheme}
+boundary rather than a syllable boundary, with \emph{Black} $\to$ 黑 translated
+and \emph{foot} left untranslated. This requires the model to hold cross-lingual
+constituent alignment at the compound level as well.
+
+\textbf{Round two's blind-annotation results add an important qualification to
+this argument.} The ``alignment between orthographic realisations'' picture
+explains precisely why \textbf{meaningless phonetic fragments} can switch script
+mid-word --- \emph{ueblo}, \cyr{менкла} and \kor{오스} are all of this kind,
+alternative spellings of the same lexeme carrying no meaning of their own.
+\cyr{объедин} is different: it is a \textbf{stem carrying full lexical
+meaning}, occupying a semantic slot rather than a spelling slot. The evidence of
+Section~\ref{sec:distinction} shows the two are separate on the semantic
+dimension, so this section's geometric account probably covers only the former.
+What the original incident requires is something stronger --- meaning locked,
+and \textbf{the lexical item itself} lost to another language's form in
+cross-lingual synonym competition --- and 1460 samples across two rounds never
+reproduced it. \splitword{\leak{黑}foot} is the closest intermediate case (\emph{Black}
+$\to$ 黑 is a \emph{semantic} translation, so the leaked unit carries meaning),
+which is exactly why it may be the morphology most worth pursuing separately in
+a third round.
+
+\subsection{Implications for evaluation}
+
+Measuring \splitword{\leak{普}ueblo} with the word-level pass rate of LCB
+\cite{marchisio2024} yields ``one word is not in the target language'' --- the
+same failure class as ``the model answered an entire paragraph in English.''
+\textbf{The internal structure is discarded entirely.} Yet it is precisely that
+internal structure which carries the evidence about representation. This is
+structurally the same point Ugan et al.\ \cite{ugan2025} make for ASR:
+coarse-grained metrics systematically mask fine-grained failures.
+
+The practical implication is direct: outputs such as \splitword{\leak{普}ueblo} 诸部 and
+\splitword{\leak{黑}foot} are caught neither by spell checkers nor by word-level language
+detection, yet they are unambiguous errors to a reader.
+
+% ---------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.3em]
+  \item \textbf{Framework confound; no extrapolation.} All samples were
+        generated through the system prompt of a coding assistant, which
+        differs from the incident site (a chat web interface); the
+        temperature / top-$p$ / top-$k$ of each closed-source model are
+        invisible, uncontrollable, and not guaranteed consistent across models.
+        What is measured is the rate \textbf{under that framework}.
+
+  \item \textbf{Very low statistical power in the primary result.} Cell $n = 5$,
+        condition $n = 50$. At a true rate of 2\%, $n = 50$ has about a 64\%
+        chance of detecting nothing at all. \textbf{Zero hits is not evidence of
+        non-existence.}
+
+  \item \sout{\textbf{The Latin portion is post-hoc.}} \textbf{Resolved by round
+        two.} The criterion in Section~\ref{sec:exploratory} was indeed relaxed
+        post hoc, but the finding has been preregistered, re-run and confirmed
+        (Section~\ref{sec:round2}: 44/1008, $p < 10^{-6}$). Round one's interval
+        still carries no inferential force; use round two's
+        [3.27\%, 5.81\%].
+
+  \item \sout{\textbf{No inter-annotator agreement.}} \textbf{Resolved by round
+        two.} Round one's 121 ambiguous fragments were adjudicated by a single
+        researcher with no IRR. Round two used three mutually blind annotators
+        with majority vote: $\kappa = 0.93$, with 0 three-way disagreements.
+
+  \item \textbf{The C3 prompt raises noise.} C3 explicitly requests ``retain
+        original spellings,'' and the overwhelming majority of fragments
+        requiring review come from C3, which raises misclassification risk and
+        makes ``leakage opportunity'' not fully comparable between C3 and other
+        conditions.
+
+  \item \textbf{The length confound was not excluded in either round. This is
+        currently the most important open problem.} Round two designed a ``per
+        transliteration opportunity'' rate to separate opportunity-driven from
+        length-driven effects, but its denominator collapses in the mechanism
+        arm (Section~\ref{sec:round2}), invalidating the test. \textbf{One
+        cannot claim on this basis that splitting is driven by transliteration
+        opportunity rather than length} --- that claim currently has only the
+        indirect support of H3' (manipulating transliteration demand raises the
+        rate). Resolving it requires a third round with a denominator validated
+        in advance across all conditions.
+
+  \item \textbf{The phenomenon is far less general than round one implied.} In
+        round two, 4 of 7 models produced zero events in 1008 samples. Every
+        statement of the form ``LLMs do X'' should be read as ``some LLMs do
+        X.'' If the representational-geometry account of
+        Section~\ref{sec:what-breaks-mean} holds, it must also explain why most
+        models do not exhibit the behaviour.
+
+  \item \textbf{Round two's resampling may be content-correlated.} Over a dozen
+        ``sub-agent failed to write the file'' failures occurred, distributed
+        non-randomly (concentrated in particular conditions of particular
+        models). Retries always used a verbatim identical prompt and the only
+        admissible reason was ``no archivable sample produced,'' so this does
+        not constitute content-based filtering; but if failure probability
+        correlates with the content being generated, the distribution of
+        retried samples may differ from that of first attempts. Per-event
+        records are in \texttt{experiment/run\_ledger\_r2.md}.
+
+  \item \textbf{Chains of thought are unobservable.} Only final visible output
+        was archived. If, as Li et al.\ \cite{li2025} and Park et al.\
+        \cite{park2025} show, language mixing is more frequent inside reasoning
+        chains, then this paper's numbers are a \textbf{lower bound} on the true
+        tendency. Note that three of round two's four zero-split models are
+        thinking models.
+
+  \item \textbf{No mechanistic verification.} This is purely behavioural
+        measurement with no internal access, and cannot directly verify the
+        representational-proximity hypothesis. Mechanistic verification requires
+        returning to the open-model route \cite{deng2025,goncharov2025,nie2025}.
+
+  \item \textbf{Token counts are approximate.} The true tokeniser of each
+        closed-source model is unavailable, so length-normalised metrics are
+        comparable only within the same approximation.
+
+  \item \textbf{This paper may have been measuring the wrong phenomenon
+        throughout.} The evidence of Section~\ref{sec:distinction} indicates
+        that the robustly confirmed intra-word splitting leaks \textbf{phonetic
+        fragments}, whereas the \cyr{объедин} incident that defines SPML leaks a
+        \textbf{meaning-bearing stem}. If that distinction holds, the paper's
+        primary metric measures orthographic switching, and SPML itself remains
+        at 0 events in 1460 samples. This is not a limitation that a larger
+        sample can fix; it requires redesigning the codebook and detection
+        criterion in a third round. \textbf{It also means that the phenomenon
+        named in this paper's title still rests empirically on the single
+        incident described in the introduction.}
+
+  \item \textbf{H5' was retrofitted, and its agreement statistics need careful
+        reading.} The test was omitted from the first draft of the round-two
+        report and was run only after the primary results had already been seen
+        (ledger event 022); the review of the 698 ambiguous fragments came later
+        still (event 025). Detection rules and adjudication standards were
+        frozen from round one and left unchanged word for word, and the
+        annotators could not see the hypothesis direction, so this is not
+        criterion contamination --- but the fact of the execution order must be
+        on the record. Morphological adjudication has $\kappa = 0.72$, clearly
+        below the primary metric's 0.93, on only 10 items, and $\kappa$ is
+        unstable at small $n$; the 698-fragment review has $\kappa = 0.61$,
+        barely over threshold, although observed agreement is 99.28\% (the
+        divergence arising from extreme class imbalance, $p_e = 0.9877$). The
+        distinction in Section~\ref{sec:distinction} rests on these two sets of
+        judgements and is discounted accordingly. Furthermore, 2 of the 4
+        reversals were 2:1 majority votes; counting only unanimous votes lowers
+        the adjudicated rate from 1.03\% to 0.95\% --- the direction is
+        unchanged.
+
+  \item \textbf{The annotators are LLMs, and they overlap with the models under
+        test.} All three ``mutually blind annotators'' are language models, not
+        humans, and all three
+        (\texttt{claude-opus-4-8-thinking-high},
+        \texttt{cursor-grok-4.6-xhigh}, \texttt{gpt-5.6-sol-medium}) are drawn
+        from the same seven models sampled in round two. Each therefore
+        adjudicated fragments that it had itself generated, without knowing
+        which. Model-specific blind spots --- for instance a systematic
+        tendency to treat a transliteration habit as legitimate --- would not be
+        caught by inter-annotator agreement, because that agreement is measured
+        among models that may share the blind spot. Fleiss' $\kappa$ here
+        therefore measures consistency among three LLMs, and should not be read
+        as a proxy for human inter-rater reliability. No human validation
+        subset was collected, which we regard as the most serious unaddressed
+        methodological weakness in this study; a third round should adjudicate a
+        stratified human-labelled subsample and report LLM--human agreement
+        alongside LLM--LLM agreement. See Section~\ref{sec:ai-disclosure}.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+
+Under round one's preregistered criterion, the original phenomenon
+\textbf{failed to replicate}: non-Latin leakage 1/200, SPML 0/200, zero
+occurrences of the \cyr{объедин} morphology in 740k tokens, and H1--H4 left
+unadjudicated by the decision rule. After round two extended the same metric to
+1260 samples, it crossed the inference threshold for the first time (13/1260 =
+1.03\% on the matched criterion, overlapping round one's 0.50\% interval), but
+all three tests permitted under outcome A remain non-significant.
+
+Move the lens away from Cyrillic, however, and \textbf{intra-word cross-script
+splitting occurs stably in 2.5\% of samples}, with six instances showing a
+consistent and precisely describable mechanism: switching from Chinese
+transliteration to source-language orthography at a syllable boundary, with the
+shared onset never duplicated. Random noise does not produce this.
+
+\textbf{Round two turned that post-hoc observation into a confirmatory
+conclusion}: across 1260 samples with three blind annotators ($\kappa = 0.93$),
+the splitting rate is 4.37\% (95\% CI 3.27\%--5.81\%, $p < 10^{-6}$); directly
+manipulating transliteration demand raises it to 19.05\% and induces splitting
+in a model that had never done it.
+
+\textbf{Round two also corrected round one's judgement about scripts}: at 1260
+samples, Han/Cyrillic intra-word splitting appeared (\splitword{诺\cyr{менкла}图拉}), as did
+Han/Hangul and Han/Katakana. Cyrillic's absence was not qualitative but a matter
+of frequency --- Han/non-Latin at about 0.71\% against Han/Latin at about
+4.37\%, a ratio of roughly 6, exactly the finite ratio the density account
+predicts.
+
+On the question of whether \cyr{объедин} is a singleton, we therefore give a
+\textbf{split answer} rather than the affirmative one round one favoured:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+  \item \textbf{As regards the morphology ``a word severed mid-way and continued
+        in another script,'' it is not a singleton.} That morphology was
+        observed repeatedly across both rounds, in four writing systems, and
+        gained experimental support: manipulating transliteration demand raised
+        it $4.4\times$ and induced it in a previously zero-event model.
+  \item \textbf{As regards ``leaking a unit that carries full lexical meaning,''
+        it is also no longer a singleton.} After all 698 boundary fragments were
+        reviewed, round two produced 5 further whole-word semantic leakage
+        events (\cyr{территория}, \cyr{русский язык}, \cyr{Українська},
+        \gk{Μουσουλμάνοι}), of the same type as round one's
+        \cyr{русификация}: 6 across both rounds.
+  \item \textbf{But as regards the full SPML definition --- the leaked unit is
+        sub-lexical \emph{and} carries full lexical meaning --- it remains a
+        singleton.} Cross-tabulating the 14 non-Latin leakage events on these
+        two dimensions gives a perfectly anti-correlated table: \textbf{all} 9
+        sub-lexical events carry no meaning, \textbf{all} 5 meaning-bearing
+        events are whole-word, and the cell where \cyr{объедин} lives is the only
+        empty one. \textbf{SPML events 0/1260, and 0/1460 across both rounds.}
+        What makes \cyr{объедин} special is not that it is sub-lexical, nor that
+        it carries meaning, but that it is \textbf{both at once}.
+\end{itemize}
+
+This distinction was not something we envisaged in advance; it was forced on us
+by the blind-annotation data (Section~\ref{sec:distinction}), so under our
+preregistered constraint we record it as a \textbf{hypothesis for testing}
+rather than a conclusion. But it suffices to require withdrawing round one's
+core phrasing: \textbf{what we have confirmed is most likely ``orthographic
+switching,'' while the ``semantic leakage'' to which the defining incident
+belongs still has exactly one instance.}
+
+\textbf{Two further things must be stated plainly; they matter as much as the
+confirmation above:}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=0.25em]
+  \item \textbf{This is not a property of LLMs in general.} Four of seven models
+        never split once in 1008 samples, three of them remaining at zero even
+        under saturated transliteration pressure, while \texttt{composer-2.5} in
+        the same batch runs at 22.2\%. The spread covers at least an order of
+        magnitude, and averaging it into a single number conceals exactly what
+        needs explaining. The model ranking for non-Latin leakage runs nearly
+        opposite (\texttt{composer-2.5} at 0/180, the grok series highest),
+        suggesting the two phenomena have separate model-specific determinants.
+        Any account based on representational geometry must explain this
+        divergence too.
+  \item \textbf{The most trivial competing explanation --- length --- has still
+        not been excluded.} The metric we preregistered in order to exclude it
+        was invalidated when its denominator collapsed in the mechanism arm
+        (limitation 6). This cannot be repaired by substituting a different
+        metric; it requires a correctly designed third round.
+\end{itemize}
+
+We recommend that future work: (a) push the granularity of language-confusion
+evaluation below the word; (b) incorporate semantic preservation into the
+criterion; (c) design a transliteration-opportunity denominator that remains
+valid under all conditions, genuinely separating opportunity-driven from
+length-driven effects; (d) run systematic density-controlled experiments across
+matrix languages and script pairs to test the corollary in
+Section~\ref{sec:why-cyrillic}; (e) explain why the phenomenon is so divergent
+across models --- which may be more informative than the phenomenon itself; and
+(f) \textbf{distinguish ``semantic units'' from ``phonetic fragments'' in the
+codebook in advance, and design an adequately powered test for semantic leakage
+specifically} --- the most fundamental design gap these two rounds have exposed.
+
+A final methodological note for the record: the first draft of this study's
+round-two report \textbf{omitted one of its own preregistered hypotheses}, and
+the one omitted was precisely the hypothesis most directly connected to the
+original incident. It surfaced only when the draft was questioned afterwards,
+and executing it changed the conclusions of this section. The binding force of a
+preregistration depends on item-by-item verification, not on the researcher
+remembering --- a lesson worth recording alongside any of the substantive
+findings above.
+
+% ---------------------------------------------------------------------------
+\section{Disclosure of AI Tool Use}
+\label{sec:ai-disclosure}
+
+arXiv requires that any significant use of sophisticated tools, text-to-text
+generative AI included, be reported as part of the methodology. Generative AI is
+unusually deeply embedded in this study --- it is simultaneously the object of
+measurement and part of the measuring instrument --- so we itemise its role.
+The author takes full responsibility for all content of this paper regardless of
+how it was generated.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.3em]
+  \item \textbf{As the object of study.} All 1460 samples across both rounds are
+        LLM output. This is the intended subject matter, not a methodological
+        shortcut.
+
+  \item \textbf{As the sampling apparatus.} Each sample was produced by an
+        independent sub-agent under a coding-assistant framework, instructed to
+        generate directly and write verbatim to disk. Prompts are released
+        verbatim; every dispatch failure and retry is recorded in the two run
+        ledgers (26 events in round two).
+
+  \item \textbf{As the annotators --- the item requiring the most caution.} The
+        ``three mutually blind annotators'' referred to throughout this paper
+        are \textbf{three language models, not three human raters}:
+        \texttt{claude-opus-4-8-thinking-high}, \texttt{cursor-grok-4.6-xhigh}
+        and \texttt{gpt-5.6-sol-medium}. Each received an identical prompt with
+        model names, condition names and hypothesis direction withheld, and
+        judged independently; disagreements were settled by majority vote. Three
+        consequences follow, and readers should weigh all three:
+        \begin{itemize}[leftmargin=1.4em,itemsep=0.15em]
+          \item \textbf{All three annotators are also models under test.} All
+                three appear among the seven models sampled in round two, so
+                each adjudicated fragments it had itself generated, without
+                knowing which. We did not stratify or exclude self-generated
+                items.
+          \item \textbf{Fleiss' $\kappa$ measures agreement among LLMs}, not
+                agreement among humans. A blind spot shared across models would
+                inflate $\kappa$ rather than reveal itself.
+          \item \textbf{No human-labelled validation subset exists.} We report
+                this as limitation 14; it is the weakness in this study we
+                consider most in need of repair.
+        \end{itemize}
+
+  \item \textbf{As an analysis and drafting aid.} Detectors, statistical code
+        and manuscript text were written with AI coding-assistant support. All
+        statistics are computed by released standard-library code that can be
+        re-run; all numbers in this paper come from that code's output rather
+        than from model-generated prose. Every cited reference was verified
+        against the arXiv API for existence and for agreement of title and
+        authors; the verification script and its output are included in the
+        submission (\texttt{arxiv/verify\_refs.py},
+        \texttt{arxiv/refs\_verification.json}).
+
+  \item \textbf{Not an author.} No generative system is listed as an author.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------
+\section{Reproducibility}
+
+All prompts, raw samples, detectors, annotations, adjudications and analysis
+code are publicly available at:
+
+\begin{quote}
+\url{https://github.com/sayakawaii/spml-replication}
+\end{quote}
+
+Round one comprises the preregistration, four verbatim
+condition prompts, 200 unedited raw samples, the detector (12 self-tests), the
+adjudication script, the independent recall audit, the analysis script, and a
+run ledger. Round two comprises the preregistration (with amendment 001), five
+verbatim condition prompts, 1260 raw samples, the detector (22 self-tests,
+recall only), the blind-annotation pipeline with majority vote and Fleiss'
+$\kappa$, the verbatim annotator prompt, three independent label sets,
+per-item votes and verdicts for all 383 fragments, the confirmatory analysis
+script, and a run ledger of 26 exceptions and protocol deviations. The H5'
+inherited metric adds a thin wrapper reusing round one's adjudication
+functions, per-fragment records for all 1260 samples, the outcome-A test suite,
+morphological blind annotation for the 10 automatic events, and blind review of
+all 698 ambiguous fragments (3 annotators $\times$ 6 batches = 18 label files).
+
+Reproducing every result:
+
+\begin{quote}\small\ttfamily
+git clone https://github.com/sayakawaii/spml-replication\\
+cd spml-replication/experiment\\[0.3em]
+\# Round one\\
+python3 detect\_leakage.py -{-}selftest\\
+python3 detect\_leakage.py\\
+python3 adjudicate.py\\
+python3 analyze.py\\
+python3 recall\_audit.py\\[0.3em]
+\# Round two\\
+python3 detect\_r2.py -{-}selftest\\
+python3 detect\_r2.py\\
+python3 annotate\_r2.py -{-}merge\\
+python3 analyze\_r2.py\\[0.3em]
+\# Round two, H5' (inherited metric: non-Latin leakage)\\
+python3 detect\_leakage\_r2.py\\
+python3 annotate\_h5\_r2.py -{-}merge\\
+python3 annotate\_amb\_r2.py -{-}merge\\
+python3 analyze\_h5\_r2.py
+\end{quote}
+
+Fully reproducing round two's blind-annotation stage from scratch would require
+three annotators to regenerate their labels. All label files under
+\texttt{annotation/}, \texttt{annotation\_h5/} and \texttt{annotation\_amb/} are
+included, so results after \texttt{-{-}merge} reproduce directly.

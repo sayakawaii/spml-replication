@@ -1,0 +1,29 @@
+% ===========================================================================
+% Semantics-Preserving Morphemic Leakage
+% Minghe Huang <minghe.huang@outlook.com>
+%
+% Compile with XeLaTeX (required: Cyrillic, Greek, Han, Hangul and Katakana
+% appear in running text).
+%
+%   xelatex main && xelatex main
+%
+% arXiv submission: select "xelatex" as the processor. DejaVuSerif*.ttf are
+% bundled because arXiv's TeX Live does not register fonts with fontconfig.
+%
+% Per arXiv's non-English policy (in force since 2026-02-11), the English
+% version appears first and the Chinese original follows.
+% ===========================================================================
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+
+\begin{document}
+
+\input{paper_en}
+
+\clearpage
+\input{paper_zh}
+
+\clearpage
+\input{refs}
+
+\end{document}

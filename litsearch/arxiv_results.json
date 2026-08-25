@@ -1,0 +1,1397 @@
+{
+ "Q1_language_confusion": {
+  "query": "all:\"language confusion\" AND all:\"large language models\"",
+  "n": 16,
+  "items": [
+   {
+    "id": "2604.26553v1",
+    "title": "TLPO: Token-Level Policy Optimization for Mitigating Language Confusion in Large Language Models",
+    "published": "2026-04-29",
+    "summary": "Large language models (LLMs) demonstrate strong multilingual capabilities, yet often fail to consistently generate responses in the intended language, exhibiting a phenomenon known as language confusion. Prior mitigation approaches based on sequence-level fine-tuning, such as DPO, ORPO, and GRPO, operate at the level of entire responses and can lead to unintended degradation of general model capab",
+    "authors": [
+     "Jinho Choo",
+     "JunSeung Lee",
+     "Jimyeong Kim",
+     "Yeeho Song",
+     "S. K. Hong",
+     "Yeong-Dae Kwon"
+    ]
+   },
+   {
+    "id": "2505.16538v2",
+    "title": "Mechanistic Understanding and Mitigation of Language Confusion in English-Centric Large Language Models",
+    "published": "2025-05-22",
+    "summary": "Language confusion -- where large language models (LLMs) generate unintended languages against the user's need -- remains a critical challenge, especially for English-centric models. We present the first mechanistic interpretability (MI) study of language confusion, combining behavioral benchmarking with neuron-level analysis. Using the Language Confusion Benchmark (LCB), we show that confusion po",
+    "authors": [
+     "Ercong Nie",
+     "Helmut Schmid",
+     "Hinrich Schütze"
+    ]
+   },
+   {
+    "id": "2510.17555v1",
+    "title": "Language Confusion Gate: Language-Aware Decoding Through Model Self-Distillation",
+    "published": "2025-10-20",
+    "summary": "Large language models (LLMs) often experience language confusion, which is the unintended mixing of languages during text generation. Current solutions to this problem either necessitate model retraining or cannot differentiate between harmful confusion and acceptable code-switching. This paper introduces the Language Confusion Gate (LCG), a lightweight, plug-in solution that filters tokens during",
+    "authors": [
+     "Collin Zhang",
+     "Fei Huang",
+     "Chenhan Yuan",
+     "Junyang Lin"
+    ]
+   },
+   {
+    "id": "2606.08994v1",
+    "title": "Language-Aware Token Boosting: LLM Language Confusion Reduction Without Tuning",
+    "published": "2026-06-08",
+    "summary": "Large language models (LLMs) sometimes exhibit language confusion when generating non-English text. Existing approaches typically rely on fine-tuning to mitigate this issue. In contrast, we propose a tuning-free paradigm for reducing language confusion. Within this paradigm, we introduce two methods: Language-Aware Token Boosting (LATB), which applies targeted perturbations to tokens associated wi",
+    "authors": [
+     "Trapoom Ukarapol",
+     "Pakhapoom Sarapat",
+     "Nut Chukamphaeng"
+    ]
+   },
+   {
+    "id": "2505.19116v2",
+    "title": "Controlling Language Confusion in Multilingual LLMs",
+    "published": "2025-05-25",
+    "summary": "Large language models often suffer from language confusion, a phenomenon in which responses are partially or entirely generated in unintended languages. This critically degrades the user experience, especially in low-resource settings. We hypothesize that this issue stems from limitations in conventional fine-tuning objectives, such as supervised learning, which optimize the likelihood of correct ",
+    "authors": [
+     "Nahyun Lee",
+     "Yeongseo Woo",
+     "Hyunwoo Ko",
+     "Guijin Son"
+    ]
+   },
+   {
+    "id": "2410.13237v2",
+    "title": "Large Language Models are Easily Confused: A Quantitative Metric, Security Implications and Typological Analysis",
+    "published": "2024-10-17",
+    "summary": "Language Confusion is a phenomenon where Large Language Models (LLMs) generate text that is neither in the desired language, nor in a contextually appropriate language. This phenomenon presents a critical challenge in text generation by LLMs, often appearing as erratic and unpredictable behavior. We hypothesize that there are linguistic regularities to this inherent vulnerability in LLMs and shed ",
+    "authors": [
+     "Yiyi Chen",
+     "Qiongxiu Li",
+     "Russa Biswas",
+     "Johannes Bjerva"
+    ]
+   },
+   {
+    "id": "2506.12450v3",
+    "title": "Language Surgery in Multilingual Large Language Models",
+    "published": "2025-06-14",
+    "summary": "Large Language Models (LLMs) have demonstrated remarkable generalization capabilities across tasks and languages, revolutionizing natural language processing. This paper investigates the naturally emerging representation alignment in LLMs, particularly in the middle layers, and its implications for disentangling language-specific and language-agnostic information. We empirically confirm the existe",
+    "authors": [
+     "Joanito Agili Lopo",
+     "Muhammad Ravi Shulthan Habibi",
+     "Tack Hwa Wong",
+     "Muhammad Ilham Ghozali",
+     "Fajri Koto",
+     "Genta Indra Winata"
+    ]
+   },
+   {
+    "id": "2408.11749v2",
+    "title": "Against All Odds: Overcoming Typology, Script, and Language Confusion in Multilingual Embedding Inversion Attacks",
+    "published": "2024-08-21",
+    "summary": "Large Language Models (LLMs) are susceptible to malicious influence by cyber attackers through intrusions such as adversarial, backdoor, and embedding inversion attacks. In response, the burgeoning field of LLM Security aims to study and defend against such threats. Thus far, the majority of works in this area have focused on monolingual English models, however, emerging research suggests that mul",
+    "authors": [
+     "Yiyi Chen",
+     "Russa Biswas",
+     "Heather Lent",
+     "Johannes Bjerva"
+    ]
+   },
+   {
+    "id": "2503.13620v2",
+    "title": "Programming Language Confusion: When Code LLMs Can't Keep their Languages Straight",
+    "published": "2025-03-17",
+    "summary": "Large Language Models (LLMs) have achieved state-of-the-art performance across software engineering tasks, from code generation to translation. However, we identify and systematically evaluate a critical failure mode: Programming Language Confusion (PLC) -- the generation of code in unintended languages despite explicit instructions. Through evaluation of 10 popular LLMs across six multilingual da",
+    "authors": [
+     "Micheline Bénédicte Moumoula",
+     "Serge Lionel Nikiema",
+     "Abdoul Kader Kabore",
+     "Jacques Klein",
+     "Tegawendé F. Bissyande"
+    ]
+   },
+   {
+    "id": "2509.14814v1",
+    "title": "ReCoVeR the Target Language: Language Steering without Sacrificing Task Performance",
+    "published": "2025-09-18",
+    "summary": "As they become increasingly multilingual, Large Language Models (LLMs) exhibit more language confusion, i.e., they tend to generate answers in a language different from the language of the prompt or the answer language explicitly requested by the user. In this work, we propose ReCoVeR (REducing language COnfusion in VEctor Representations), a novel lightweight approach for reducing language confus",
+    "authors": [
+     "Hannah Sterz",
+     "Fabian David Schmidt",
+     "Goran Glavaš",
+     "Ivan Vulić"
+    ]
+   },
+   {
+    "id": "2606.18033v1",
+    "title": "When English Isn't the Best Teacher: Source Language Effects in Cross-Lingual In-Context Learning",
+    "published": "2026-06-16",
+    "summary": "Cross-lingual transfer in multilingual NLP has been widely explored in supervised fine-tuning contexts, where factors like data availability and linguistic similarity largely determine transfer quality. As the field shifts toward few-shot In-Context Learning (ICL), it is often presumed that insights from fine-tuning carry over unchanged. Yet this assumption has not been rigorously evaluated, leavi",
+    "authors": [
+     "Fred Philippy",
+     "Siwen Guo",
+     "Jacques Klein",
+     "Tegawendé F. Bissyandé"
+    ]
+   },
+   {
+    "id": "2507.05686v1",
+    "title": "Smoothie-Qwen: Post-Hoc Smoothing to Reduce Language Bias in Multilingual LLMs",
+    "published": "2025-07-08",
+    "summary": "Multilingual large language models (LLMs) often exhibit language confusion, a tendency to generate responses in a dominant language irrespective of the prompt's language. To address this, we propose Smoothie-Qwen, a lightweight, post-hoc method that mitigates language bias without retraining. This technique selectively adjusts token-level output probabilities to effectively suppress undesired lang",
+    "authors": [
+     "SeungWon Ji",
+     "Jungyup Lee",
+     "Jemin Kim",
+     "Sang Park",
+     "SeungJae Lee"
+    ]
+   },
+   {
+    "id": "2409.11274v3",
+    "title": "Task Arithmetic for Language Expansion in Speech Translation",
+    "published": "2024-09-17",
+    "summary": "Recent progress in large language models (LLMs) has gained interest in speech-text multimodal foundation models, achieving strong performance on instruction-tuned speech translation (ST). However, expanding language pairs is costly due to re-training on combined new and previous datasets. To address this, we aim to build a one-to-many ST system from existing one-to-one ST systems using task arithm",
+    "authors": [
+     "Yao-Fei Cheng",
+     "Hayato Futami",
+     "Yosuke Kashiwagi",
+     "Emiru Tsunoo",
+     "Wen Shen Teo",
+     "Siddhant Arora"
+    ]
+   },
+   {
+    "id": "2604.16235v1",
+    "title": "Optimizing Korean-Centric LLMs via Token Pruning",
+    "published": "2026-04-17",
+    "summary": "This paper presents a systematic benchmark of state-of-the-art multilingual large language models (LLMs) adapted via token pruning - a compression technique that eliminates tokens and embedding parameters corresponding to languages irrelevant to the target application. Focusing on Korean-centric natural language processing (NLP) tasks, we evaluate architectures including Qwen3, Gemma-3, Llama-3, a",
+    "authors": [
+     "Hoyeol Kim",
+     "Hyeonwoo Kim"
+    ]
+   },
+   {
+    "id": "2403.05887v3",
+    "title": "Aligning Speech to Languages to Enhance Code-switching Speech Recognition",
+    "published": "2024-03-09",
+    "summary": "Code-switching (CS) refers to the switching of languages within a speech signal and results in language confusion for automatic speech recognition (ASR). To address language confusion, we propose a language alignment loss (LAL) that aligns acoustic features to pseudo-language labels learned from the ASR decoder during ASR training. This approach enables frame-level language identification without ",
+    "authors": [
+     "Hexin Liu",
+     "Xiangyu Zhang",
+     "Haoyang Zhang",
+     "Leibny Paola Garcia",
+     "Andy W. H. Khong",
+     "Eng Siong Chng"
+    ]
+   },
+   {
+    "id": "2509.24310v2",
+    "title": "Code-switching Speech Recognition Under the Lens: Model- and Data-Centric Perspectives",
+    "published": "2025-09-29",
+    "summary": "Code-switching automatic speech recognition (CS-ASR) presents unique challenges due to language confusion introduced by spontaneous intra-sentence switching and accent bias that blurs the phonetic boundaries. Although the constituent languages may be individually high-resource, the scarcity of annotated code-switching data further compounds these challenges. In this paper, we systematically analyz",
+    "authors": [
+     "Hexin Liu",
+     "Haoyang Zhang",
+     "Qiquan Zhang",
+     "Xiangyu Zhang",
+     "Dongyuan Shi",
+     "Eng Siong Chng"
+    ]
+   }
+  ]
+ },
+ "Q2_code_switching_llm": {
+  "query": "abs:\"code-switching\" AND abs:\"language model\"",
+  "n": 25,
+  "items": [
+   {
+    "id": "2112.06327v1",
+    "title": "Improving Code-switching Language Modeling with Artificially Generated Texts using Cycle-consistent Adversarial Networks",
+    "published": "2021-12-12",
+    "summary": "This paper presents our latest effort on improving Code-switching language models that suffer from data scarcity. We investigate methods to augment Code-switching training text data by artificially generating them. Concretely, we propose a cycle-consistent adversarial networks based framework to transfer monolingual text into Code-switching text, considering Code-switching as a speaking style. Our",
+    "authors": [
+     "Chia-Yu Li",
+     "Ngoc Thang Vu"
+    ]
+   },
+   {
+    "id": "1811.02356v4",
+    "title": "Code-switching Sentence Generation by Generative Adversarial Networks and its Application to Data Augmentation",
+    "published": "2018-11-06",
+    "summary": "Code-switching is about dealing with alternative languages in speech or text. It is partially speaker-depend and domain-related, so completely explaining the phenomenon by linguistic rules is challenging. Compared to most monolingual tasks, insufficient data is an issue for code-switching. To mitigate the issue without expensive human annotation, we proposed an unsupervised method for code-switchi",
+    "authors": [
+     "Ching-Ting Chang",
+     "Shun-Po Chuang",
+     "Hung-Yi Lee"
+    ]
+   },
+   {
+    "id": "2403.04872v2",
+    "title": "Code-Mixed Probes Show How Pre-Trained Models Generalise On Code-Switched Text",
+    "published": "2024-03-07",
+    "summary": "Code-switching is a prevalent linguistic phenomenon in which multilingual individuals seamlessly alternate between languages. Despite its widespread use online and recent research trends in this area, research in code-switching presents unique challenges, primarily stemming from the scarcity of labelled data and available resources. In this study we investigate how pre-trained Language Models hand",
+    "authors": [
+     "Frances A. Laureano De Leon",
+     "Harish Tayyar Madabushi",
+     "Mark Lee"
+    ]
+   },
+   {
+    "id": "1911.06003v2",
+    "title": "Training a code-switching language model with monolingual data",
+    "published": "2019-11-14",
+    "summary": "A lack of code-switching data complicates the training of code-switching (CS) language models. We propose an approach to train such CS language models on monolingual data only. By constraining and normalizing the output projection matrix in RNN-based language models, we bring embeddings of different languages closer to each other. Numerical and visualization results show that the proposed approach",
+    "authors": [
+     "Shun-Po Chuang",
+     "Tzu-Wei Sung",
+     "Hung-Yi Lee"
+    ]
+   },
+   {
+    "id": "1810.11895v3",
+    "title": "Language Modeling for Code-Switching: Evaluation, Integration of Monolingual Data, and Discriminative Training",
+    "published": "2018-10-28",
+    "summary": "We focus on the problem of language modeling for code-switched language, in the context of automatic speech recognition (ASR). Language modeling for code-switched language is challenging for (at least) three reasons: (1) lack of available large-scale code-switched data for training; (2) lack of a replicable evaluation setup that is ASR directed yet isolates language modeling performance from the o",
+    "authors": [
+     "Hila Gonen",
+     "Yoav Goldberg"
+    ]
+   },
+   {
+    "id": "1810.10254v2",
+    "title": "Learn to Code-Switch: Data Augmentation using Copy Mechanism on Language Modeling",
+    "published": "2018-10-24",
+    "summary": "Building large-scale datasets for training code-switching language models is challenging and very expensive. To alleviate this problem using parallel corpus has been a major workaround. However, existing solutions use linguistic constraints which may not capture the real data distribution. In this work, we propose a novel method for learning how to generate code-switching sentences from parallel c",
+    "authors": [
+     "Genta Indra Winata",
+     "Andrea Madotto",
+     "Chien-Sheng Wu",
+     "Pascale Fung"
+    ]
+   },
+   {
+    "id": "1906.08972v1",
+    "title": "A Deep Generative Model for Code-Switched Text",
+    "published": "2019-06-21",
+    "summary": "Code-switching, the interleaving of two or more languages within a sentence or discourse is pervasive in multilingual societies. Accurate language models for code-switched text are critical for NLP tasks. State-of-the-art data-intensive neural language models are difficult to train well from scarce language-labeled code-switched text. A potential solution is to use deep generative models to synthe",
+    "authors": [
+     "Bidisha Samanta",
+     "Sharmila Reddy",
+     "Hussain Jagirdar",
+     "Niloy Ganguly",
+     "Soumen Chakrabarti"
+    ]
+   },
+   {
+    "id": "1711.03541v1",
+    "title": "Language Modeling for Code-Switched Data: Challenges and Approaches",
+    "published": "2017-11-09",
+    "summary": "Lately, the problem of code-switching has gained a lot of attention and has emerged as an active area of research. In bilingual communities, the speakers commonly embed the words and phrases of a non-native language into the syntax of a native language in their day-to-day communications. The code-switching is a global phenomenon among multilingual communities, still very limited acoustic and lingu",
+    "authors": [
+     "Ganji Sreeram",
+     "Rohit Sinha"
+    ]
+   },
+   {
+    "id": "1909.08582v1",
+    "title": "Code-Switched Language Models Using Neural Based Synthetic Data from Parallel Sentences",
+    "published": "2019-09-18",
+    "summary": "Training code-switched language models is difficult due to lack of data and complexity in the grammatical structure. Linguistic constraint theories have been used for decades to generate artificial code-switching sentences to cope with this issue. However, this require external word alignments or constituency parsers that create erroneous results on distant languages. We propose a sequence-to-sequ",
+    "authors": [
+     "Genta Indra Winata",
+     "Andrea Madotto",
+     "Chien-Sheng Wu",
+     "Pascale Fung"
+    ]
+   },
+   {
+    "id": "1805.12070v2",
+    "title": "Code-Switching Language Modeling using Syntax-Aware Multi-Task Learning",
+    "published": "2018-05-30",
+    "summary": "Lack of text data has been the major issue on code-switching language modeling. In this paper, we introduce multi-task learning based language model which shares syntax representation of languages to leverage linguistic information and tackle the low resource data issue. Our model jointly learns both language modeling and Part-of-Speech tagging on code-switched utterances. In this way, the model i",
+    "authors": [
+     "Genta Indra Winata",
+     "Andrea Madotto",
+     "Chien-Sheng Wu",
+     "Pascale Fung"
+    ]
+   },
+   {
+    "id": "2012.12543v2",
+    "title": "Code Switching Language Model Using Monolingual Training Data",
+    "published": "2020-12-23",
+    "summary": "Training a code-switching (CS) language model using only monolingual data is still an ongoing research problem. In this paper, a CS language model is trained using only monolingual training data. As recurrent neural network (RNN) models are best suited for predicting sequential data. In this work, an RNN language model is trained using alternate batches from only monolingual English and Spanish da",
+    "authors": [
+     "Asad Ullah",
+     "Tauseef Ahmed"
+    ]
+   },
+   {
+    "id": "1810.00662v1",
+    "title": "Hindi-English Code-Switching Speech Corpus",
+    "published": "2018-09-24",
+    "summary": "Code-switching refers to the usage of two languages within a sentence or discourse. It is a global phenomenon among multilingual communities and has emerged as an independent area of research. With the increasing demand for the code-switching automatic speech recognition (ASR) systems, the development of a code-switching speech corpus has become highly desirable. However, for training such systems",
+    "authors": [
+     "Ganji Sreeram",
+     "Kunal Dhawan",
+     "Rohit Sinha"
+    ]
+   },
+   {
+    "id": "2408.04596v2",
+    "title": "Code-switching in text and speech challenges information-theoretic speaker design",
+    "published": "2024-08-08",
+    "summary": "In this work, we use language modeling to investigate the factors that influence insertional code-switching. Code-switching occurs when a speaker alternates between one language variety (the primary language) and another (the secondary language), and is widely observed in multilingual contexts. Recent work has shown that code-switching is often correlated with areas of low predictability in the pr",
+    "authors": [
+     "Debasmita Bhattacharya",
+     "Marten van Schijndel"
+    ]
+   },
+   {
+    "id": "1710.01809v1",
+    "title": "Syntactic and Semantic Features For Code-Switching Factored Language Models",
+    "published": "2017-10-04",
+    "summary": "This paper presents our latest investigations on different features for factored language models for Code-Switching speech and their effect on automatic speech recognition (ASR) performance. We focus on syntactic and semantic features which can be extracted from Code-Switching text data and integrate them into factored language models. Different possible factors, such as words, part-of-speech tags",
+    "authors": [
+     "Heike Adel",
+     "Ngoc Thang Vu",
+     "Katrin Kirchhoff",
+     "Dominic Telaar",
+     "Tanja Schultz"
+    ]
+   },
+   {
+    "id": "2310.03018v3",
+    "title": "Zero Resource Code-switched Speech Benchmark Using Speech Utterance Pairs For Multiple Spoken Languages",
+    "published": "2023-10-04",
+    "summary": "We introduce a new zero resource code-switched speech benchmark designed to directly assess the code-switching capabilities of self-supervised speech encoders. We showcase a baseline system of language modeling on discrete units to demonstrate how the code-switching abilities of speech encoders can be assessed in a zero-resource manner. Our experiments encompass a variety of well-known speech enco",
+    "authors": [
+     "Kuan-Po Huang",
+     "Chih-Kai Yang",
+     "Yu-Kuan Fu",
+     "Ewan Dunbar",
+     "Hung-yi Lee"
+    ]
+   },
+   {
+    "id": "2504.01801v2",
+    "title": "Investigating and Scaling up Code-Switching for Multilingual Language Model Pre-Training",
+    "published": "2025-04-02",
+    "summary": "Large language models (LLMs) exhibit remarkable multilingual capabilities despite the extreme language imbalance in the pre-training data. In this paper, we closely examine the reasons behind this phenomenon, focusing on the pre-training corpus. We find that the existence of code-switching, alternating between different languages within a context, is key to multilingual capabilities. We conduct an",
+    "authors": [
+     "Zhijun Wang",
+     "Jiahuan Li",
+     "Hao Zhou",
+     "Rongxiang Weng",
+     "Jingang Wang",
+     "Xin Huang"
+    ]
+   },
+   {
+    "id": "2604.15490v1",
+    "title": "Think Multilingual, Not Harder: A Data-Efficient Framework for Teaching Reasoning Models to Code-Switch",
+    "published": "2026-04-16",
+    "summary": "Recent developments in reasoning capabilities have enabled large language models to solve increasingly complex mathematical, symbolic, and logical tasks. Interestingly, while reasoning models are often trained to generate monolingual text, these models have also been observed to code-switch (i.e., mix languages). Prior works have either viewed code-switching as an undesirable error, attempted to c",
+    "authors": [
+     "Eleanor M. Lin",
+     "David Jurgens"
+    ]
+   },
+   {
+    "id": "2409.10969v2",
+    "title": "Enhancing Code-switched Text-to-Speech Synthesis Capability in Large Language Models with only Monolingual Corpora",
+    "published": "2024-09-17",
+    "summary": "While Large Language Models (LLMs) have shown potential in speech generation and recognition, their applications are mainly confined to monolingual scenarios, with limited explorations in code-switched (CS) contexts. In this paper, we propose a Code-Switched Large Language Model (CS-LLM) to enhance the code-switched text-to-speech synthesis (CS TTS) capability in LLMs with only monolingual corpora",
+    "authors": [
+     "Jing Xu",
+     "Daxin Tan",
+     "Jiaqi Wang",
+     "Xiao Chen"
+    ]
+   },
+   {
+    "id": "2605.29414v1",
+    "title": "Beyond Bilingual Transfer: Multilingual Code-Switching in Instruction Tuning",
+    "published": "2026-05-28",
+    "summary": "Recent studies have shown that code-switching data (CSD), in which multiple languages are mixed within the same context, can improve cross-lingual transfer and multilingual alignment in large language models (LLMs). However, existing studies primarily focus on bilingual transfer between English and a target language, leaving multilingual settings involving three or more languages largely unexplore",
+    "authors": [
+     "Shunta Asano",
+     "Jeonghun Baek",
+     "Toshihiko Yamasaki"
+    ]
+   },
+   {
+    "id": "2607.02757v1",
+    "title": "Reinforcement Learning for Data-Efficient Code-Switched ASR",
+    "published": "2026-07-02",
+    "summary": "Audio-language models can be prompted for code-switched speech, but their decoding is not optimized for code-switching and often fails at language boundaries. We propose a practical reinforcement learning with verifiable rewards recipe for data-efficient adaptation of audio-language models to code-switched ASR using group relative policy optimization, combining an error rate reward with a script f",
+    "authors": [
+     "Ziwei Ye",
+     "Peter Vickers"
+    ]
+   },
+   {
+    "id": "1711.01048v2",
+    "title": "Dual Language Models for Code Switched Speech Recognition",
+    "published": "2017-11-03",
+    "summary": "In this work, we present a simple and elegant approach to language modeling for bilingual code-switched text. Since code-switching is a blend of two or more different languages, a standard bilingual language model can be improved upon by using structures of the monolingual language models. We propose a novel technique called dual language models, which involves building two complementary monolingu",
+    "authors": [
+     "Saurabh Garg",
+     "Tanmay Parekh",
+     "Preethi Jyothi"
+    ]
+   },
+   {
+    "id": "2107.09931v1",
+    "title": "The Effectiveness of Intermediate-Task Training for Code-Switched Natural Language Understanding",
+    "published": "2021-07-21",
+    "summary": "While recent benchmarks have spurred a lot of new work on improving the generalization of pretrained multilingual language models on multilingual tasks, techniques to improve code-switched natural language understanding tasks have been far less explored. In this work, we propose the use of bilingual intermediate pretraining as a reliable technique to derive large and consistent performance gains o",
+    "authors": [
+     "Archiki Prasad",
+     "Mohammad Ali Rehan",
+     "Shreya Pathak",
+     "Preethi Jyothi"
+    ]
+   },
+   {
+    "id": "2207.04176v1",
+    "title": "Internal Language Model Estimation based Language Model Fusion for Cross-Domain Code-Switching Speech Recognition",
+    "published": "2022-07-09",
+    "summary": "Internal Language Model Estimation (ILME) based language model (LM) fusion has been shown significantly improved recognition results over conventional shallow fusion in both intra-domain and cross-domain speech recognition tasks. In this paper, we attempt to apply our ILME method to cross-domain code-switching speech recognition (CSSR) work. Specifically, our curiosity comes from several aspects. ",
+    "authors": [
+     "Yizhou Peng",
+     "Yufei Liu",
+     "Jicheng Zhang",
+     "Haihua Xu",
+     "Yi He",
+     "Hao Huang"
+    ]
+   },
+   {
+    "id": "2103.13309v1",
+    "title": "Are Multilingual Models Effective in Code-Switching?",
+    "published": "2021-03-24",
+    "summary": "Multilingual language models have shown decent performance in multilingual and cross-lingual natural language understanding tasks. However, the power of these multilingual models in code-switching tasks has not been fully explored. In this paper, we study the effectiveness of multilingual language models to understand their capability and adaptability to the mixed-language setting by considering t",
+    "authors": [
+     "Genta Indra Winata",
+     "Samuel Cahyawijaya",
+     "Zihan Liu",
+     "Zhaojiang Lin",
+     "Andrea Madotto",
+     "Pascale Fung"
+    ]
+   },
+   {
+    "id": "2312.13179v1",
+    "title": "Contextual Code Switching for Machine Translation using Language Models",
+    "published": "2023-12-20",
+    "summary": "Large language models (LLMs) have exerted a considerable impact on diverse language-related tasks in recent years. Their demonstrated state-of-the-art performance is achieved through methodologies such as zero-shot or few-shot prompting. These models undergo training on extensive datasets that encompass segments of the Internet and subsequently undergo fine-tuning tailored to specific tasks. Notab",
+    "authors": [
+     "Arshad Kaji",
+     "Manan Shah"
+    ]
+   }
+  ]
+ },
+ "Q3_unintended_cs": {
+  "query": "all:\"unintended code-switching\"",
+  "n": 1,
+  "items": [
+   {
+    "id": "2510.13849v3",
+    "title": "Language steering in latent space to mitigate unintended code-switching",
+    "published": "2025-10-11",
+    "summary": "Multilingual Large Language Models (LLMs) often exhibit hallucinations such as unintended code-switching, reducing reliability in downstream tasks. We propose latent-space language steering, a lightweight inference-time method that identifies language directions via Principal Component Analysis (PCA) on parallel translations and steers token embeddings along these axes to control language identity",
+    "authors": [
+     "Andrey Goncharov",
+     "Nikolai Kondusov",
+     "Alexey Zaytsev"
+    ]
+   }
+  ]
+ },
+ "Q4_morpheme_level": {
+  "query": "all:\"morpheme-level\" AND all:\"code-switching\"",
+  "n": 0,
+  "items": []
+ },
+ "Q5_sublexical": {
+  "query": "all:\"sub-lexical\" AND all:\"language\"",
+  "n": 7,
+  "items": [
+   {
+    "id": "1808.09183v1",
+    "title": "A Unified Multilingual Handwriting Recognition System using multigrams sub-lexical units",
+    "published": "2018-08-28",
+    "summary": "We address the design of a unified multilingual system for handwriting recognition. Most of multi- lingual systems rests on specialized models that are trained on a single language and one of them is selected at test time. While some recognition systems are based on a unified optical model, dealing with a unified language model remains a major issue, as traditional language models are generally tr",
+    "authors": [
+     "Wassim Swaileh",
+     "Yann Soullard",
+     "Thierry Paquet"
+    ]
+   },
+   {
+    "id": "1805.02036v1",
+    "title": "Compositional Representation of Morphologically-Rich Input for Neural Machine Translation",
+    "published": "2018-05-05",
+    "summary": "Neural machine translation (NMT) models are typically trained with fixed-size input and output vocabularies, which creates an important bottleneck on their accuracy and generalization capability. As a solution, various studies proposed segmenting words into sub-word units and performing translation at the sub-lexical level. However, statistical word segmentation methods have recently shown to be p",
+    "authors": [
+     "Duygu Ataman",
+     "Marcello Federico"
+    ]
+   },
+   {
+    "id": "2306.01944v1",
+    "title": "EdGCon: Auto-assigner of Iconicity Ratings Grounded by Lexical Properties to Aid in Generation of Technical Gestures",
+    "published": "2023-06-02",
+    "summary": "Gestures that share similarities in their forms and are related in their meanings, should be easier for learners to recognize and incorporate into their existing lexicon. In that regard, to be more readily accepted as standard by the Deaf and Hard of Hearing community, technical gestures in American Sign Language (ASL) will optimally share similar in forms with their lexical neighbors. We utilize ",
+    "authors": [
+     "Sameena Hossain",
+     "Payal Kamboj",
+     "Aranyak Maity",
+     "Tamiko Azuma",
+     "Ayan Banerjee",
+     "Sandeep K. S. Gupta"
+    ]
+   },
+   {
+    "id": "2604.00174v1",
+    "title": "Polish phonology and morphology through the lens of distributional semantics",
+    "published": "2026-03-31",
+    "summary": "This study investigates the relationship between the phonological and morphological structure of Polish words and their meanings using Distributional Semantics. In the present analysis, we ask whether there is a relationship between the form properties of words containing consonant clusters and their meanings. Is the phonological and morphonological structure of complex words mirrored in semantic ",
+    "authors": [
+     "Paula Orzechowska",
+     "R. Harald Baayen"
+    ]
+   },
+   {
+    "id": "1707.06957v1",
+    "title": "Reconstruction of Word Embeddings from Sub-Word Parameters",
+    "published": "2017-07-21",
+    "summary": "Pre-trained word embeddings improve the performance of a neural model at the cost of increasing the model size. We propose to benefit from this resource without paying the cost by operating strictly at the sub-lexical level. Our approach is quite simple: before task-specific training, we first optimize sub-word parameters to reconstruct pre-trained word embeddings using various distance measures. ",
+    "authors": [
+     "Karl Stratos"
+    ]
+   },
+   {
+    "id": "2507.17937v4",
+    "title": "Bob's Confetti: Phonetic Memorization Attacks in Music and Video Generation",
+    "published": "2025-07-23",
+    "summary": "Generative AI systems for music and video commonly use text-based filters to prevent regurgitation of copyrighted material. We expose a significant vulnerability in this approach by introducing Adversarial PhoneTic Prompting (APT), a novel attack that bypasses these safeguards by exploiting phonetic memorization--the tendency of models to bind sub-lexical acoustic patterns (phonemes, rhyme, stress",
+    "authors": [
+     "Jaechul Roh",
+     "Zachary Novack",
+     "Yuefeng Peng",
+     "Niloofar Mireshghallah",
+     "Taylor Berg-Kirkpatrick",
+     "Amir Houmansadr"
+    ]
+   },
+   {
+    "id": "2604.26167v1",
+    "title": "Test-Time Safety Alignment",
+    "published": "2026-04-28",
+    "summary": "Recent work has shown that a model's input word embeddings can serve as effective control variables for steering its behavior toward outputs that satisfy desired properties. However, this has only been demonstrated for pretrained text-completion models on the relatively simple objective of reducing surface-level profanity in short continuations. A natural and practically important question is how ",
+    "authors": [
+     "Baturay Saglam",
+     "Dionysis Kalogerias"
+    ]
+   }
+  ]
+ },
+ "Q6_language_leakage": {
+  "query": "all:\"language leakage\"",
+  "n": 1,
+  "items": [
+   {
+    "id": "2606.14754v1",
+    "title": "Sub-Semantic Image Segmentation",
+    "published": "2026-06-07",
+    "summary": "Images can be segmented based on visual cues (i.e., texture segmentation) or into objects (i.e., semantic segmentation). We propose a new category of sub-semantic image segmentation that blurs the line between the two. In sub-semantic image segmentation, language is not used to name whole objects. Instead, it is used to partition an image into stable appearance patterns that can be described by la",
+    "authors": [
+     "Aviad Cohen Zada",
+     "Nadav Orenstein",
+     "Shai Avidan",
+     "Gal Oren"
+    ]
+   }
+  ]
+ },
+ "Q7_shared_semantic_space": {
+  "query": "abs:\"multilingual\" AND abs:\"shared representation space\" AND abs:\"language model\"",
+  "n": 1,
+  "items": [
+   {
+    "id": "2202.01374v1",
+    "title": "mSLAM: Massively multilingual joint pre-training for speech and text",
+    "published": "2022-02-03",
+    "summary": "We present mSLAM, a multilingual Speech and LAnguage Model that learns cross-lingual cross-modal representations of speech and text by pre-training jointly on large amounts of unlabeled speech and text in multiple languages. mSLAM combines w2v-BERT pre-training on speech with SpanBERT pre-training on character-level text, along with Connectionist Temporal Classification (CTC) losses on paired spee",
+    "authors": [
+     "Ankur Bapna",
+     "Colin Cherry",
+     "Yu Zhang",
+     "Ye Jia",
+     "Melvin Johnson",
+     "Yong Cheng"
+    ]
+   }
+  ]
+ },
+ "Q8_language_neurons": {
+  "query": "abs:\"language-specific neurons\" AND abs:\"multilingual\"",
+  "n": 20,
+  "items": [
+   {
+    "id": "2508.02241v2",
+    "title": "Isolating Culture Neurons in Multilingual Large Language Models",
+    "published": "2025-08-04",
+    "summary": "Language and culture are deeply intertwined, yet it has been unclear how and where multilingual large language models encode culture. Here, we build on an established methodology for identifying language-specific neurons to localize and isolate culture-specific neurons, carefully disentangling their overlap and interaction with language-specific neurons. To facilitate our experiments, we introduce",
+    "authors": [
+     "Danial Namazifard",
+     "Lukas Galke Poech"
+    ]
+   },
+   {
+    "id": "2404.02431v1",
+    "title": "On the Multilingual Ability of Decoder-based Pre-trained Language Models: Finding and Controlling Language-Specific Neurons",
+    "published": "2024-04-03",
+    "summary": "Current decoder-based pre-trained language models (PLMs) successfully demonstrate multilingual capabilities. However, it is unclear how these models handle multilingualism. We analyze the neuron-level internal behavior of multilingual decoder-based PLMs, Specifically examining the existence of neurons that fire ``uniquely for each language'' within decoder-only multilingual PLMs. We analyze six la",
+    "authors": [
+     "Takeshi Kojima",
+     "Itsuki Okimura",
+     "Yusuke Iwasawa",
+     "Hitomi Yanaka",
+     "Yutaka Matsuo"
+    ]
+   },
+   {
+    "id": "2505.21505v3",
+    "title": "How Does Alignment Enhance LLMs' Multilingual Capabilities? A Language Neurons Perspective",
+    "published": "2025-05-27",
+    "summary": "Multilingual Alignment is an effective and representative paradigm to enhance LLMs' multilingual capabilities, which transfers the capabilities from the high-resource languages to the low-resource languages. Meanwhile, some research on language-specific neurons provides a new perspective to analyze and understand LLMs' mechanisms. However, we find that there are many neurons that are shared by mul",
+    "authors": [
+     "Shimao Zhang",
+     "Zhejian Lai",
+     "Xiang Liu",
+     "Shuaijie She",
+     "Xiao Liu",
+     "Yeyun Gong"
+    ]
+   },
+   {
+    "id": "2402.16438v2",
+    "title": "Language-Specific Neurons: The Key to Multilingual Capabilities in Large Language Models",
+    "published": "2024-02-26",
+    "summary": "Large language models (LLMs) demonstrate remarkable multilingual capabilities without being pre-trained on specially curated multilingual parallel corpora. It remains a challenging problem to explain the underlying mechanisms by which LLMs process multilingual texts. In this paper, we delve into the composition of Transformer architectures in LLMs to pinpoint language-specific regions. Specially, ",
+    "authors": [
+     "Tianyi Tang",
+     "Wenyang Luo",
+     "Haoyang Huang",
+     "Dongdong Zhang",
+     "Xiaolei Wang",
+     "Xin Zhao"
+    ]
+   },
+   {
+    "id": "2508.18381v1",
+    "title": "Language-Specific Layer Matters: Efficient Multilingual Enhancement for Large Vision-Language Models",
+    "published": "2025-08-25",
+    "summary": "Large vision-language models (LVLMs) have demonstrated exceptional capabilities in understanding visual information with human languages but also exhibit an imbalance in multilingual capabilities. In this work, we delve into the multilingual working pattern of LVLMs and identify a salient correlation between the multilingual understanding ability of LVLMs and language-specific neuron activations i",
+    "authors": [
+     "Yuchun Fan",
+     "Yilin Wang",
+     "Yongyu Mu",
+     "Lei Huang",
+     "Bei Li",
+     "Xiaocheng Feng"
+    ]
+   },
+   {
+    "id": "2402.18815v3",
+    "title": "How do Large Language Models Handle Multilingualism?",
+    "published": "2024-02-29",
+    "summary": "Large language models (LLMs) have demonstrated impressive capabilities across diverse languages. This study explores how LLMs handle multilingualism. Based on observed language ratio shifts among layers and the relationships between network structures and certain capabilities, we hypothesize the LLM's multilingual workflow ($\\texttt{MWork}$): LLMs initially understand the query, converting multili",
+    "authors": [
+     "Yiran Zhao",
+     "Wenxuan Zhang",
+     "Guizhen Chen",
+     "Kenji Kawaguchi",
+     "Lidong Bing"
+    ]
+   },
+   {
+    "id": "2507.22581v3",
+    "title": "Unveiling the Influence of Amplifying Language-Specific Neurons",
+    "published": "2025-07-30",
+    "summary": "Language-specific neurons in LLMs that strongly correlate with individual languages have been shown to influence model behavior by deactivating them. However, their role in amplification remains underexplored. This work investigates the effect of amplifying language-specific neurons through interventions across 18 languages, including low-resource ones, using three models primarily trained in diff",
+    "authors": [
+     "Inaya Rahmanisa",
+     "Lyzander Marciano Andrylie",
+     "Mahardika Krisna Ihsani",
+     "Alfan Farizki Wicaksono",
+     "Haryo Akbarianto Wibowo",
+     "Alham Fikri Aji"
+    ]
+   },
+   {
+    "id": "2503.17456v1",
+    "title": "Language-specific Neurons Do Not Facilitate Cross-Lingual Transfer",
+    "published": "2025-03-21",
+    "summary": "Multilingual large language models (LLMs) aim towards robust natural language understanding across diverse languages, yet their performance significantly degrades on low-resource languages. This work explores whether existing techniques to identify language-specific neurons can be leveraged to enhance cross-lingual task performance of lowresource languages. We conduct detailed experiments covering",
+    "authors": [
+     "Soumen Kumar Mondal",
+     "Sayambhu Sen",
+     "Abhishek Singhania",
+     "Preethi Jyothi"
+    ]
+   },
+   {
+    "id": "2601.16390v1",
+    "title": "Cross-Lingual Activation Steering for Multilingual Language Models",
+    "published": "2026-01-23",
+    "summary": "Large language models exhibit strong multilingual capabilities, yet significant performance gaps persist between dominant and non-dominant languages. Prior work attributes this gap to imbalances between shared and language-specific neurons in multilingual representations. We propose Cross-Lingual Activation Steering (CLAS), a training-free inference-time intervention that selectively modulates neu",
+    "authors": [
+     "Rhitabrat Pokharel",
+     "Ameeta Agrawal",
+     "Tanay Nagar"
+    ]
+   },
+   {
+    "id": "2604.02881v1",
+    "title": "One Model to Translate Them All? A Journey to Mount Doom for Multilingual Model Merging",
+    "published": "2026-04-03",
+    "summary": "Weight-space model merging combines independently fine-tuned models without accessing original training data, offering a practical alternative to joint training. While merging succeeds in multitask settings, its behavior in multilingual contexts remains poorly understood. We systematically study weight-space merging for multilingual machine translation by fully fine-tuning language model on large-",
+    "authors": [
+     "Baban Gain",
+     "Asif Ekbal",
+     "Trilok Nath Singh"
+    ]
+   },
+   {
+    "id": "2509.17030v1",
+    "title": "The Transfer Neurons Hypothesis: An Underlying Mechanism for Language Latent Space Transitions in Multilingual LLMs",
+    "published": "2025-09-21",
+    "summary": "Recent studies have suggested a processing framework for multilingual inputs in decoder-based LLMs: early layers convert inputs into English-centric and language-agnostic representations; middle layers perform reasoning within an English-centric latent space; and final layers generate outputs by transforming these representations back into language-specific latent spaces. However, the internal dyn",
+    "authors": [
+     "Hinata Tezuka",
+     "Naoya Inoue"
+    ]
+   },
+   {
+    "id": "2512.19980v2",
+    "title": "Neuron-Guided Interpretation of Code LLMs: Where, Why, and How?",
+    "published": "2025-12-23",
+    "summary": "Code language models excel on code intelligence tasks, yet their internal interpretability is underexplored. Existing neuron interpretability techniques from NLP are suboptimal for source code due to programming languages formal, hierarchical, and executable nature. We empirically investigate code LLMs at the neuron level, localizing language-specific neurons (selectively responsive to one languag",
+    "authors": [
+     "Zhe Yin",
+     "Xiaodong Gu",
+     "Beijun Shen"
+    ]
+   },
+   {
+    "id": "2603.29026v1",
+    "title": "On the limited utility of parallel data for learning shared multilingual representations",
+    "published": "2026-03-30",
+    "summary": "Shared multilingual representations are essential for cross-lingual tasks and knowledge transfer across languages. This study looks at the impact of parallel data, i.e. translated sentences, in pretraining as a signal to trigger representations that are aligned across languages. We train reference models with different proportions of parallel data and show that parallel data seem to have only a mi",
+    "authors": [
+     "Julius Leino",
+     "Jörg Tiedemann"
+    ]
+   },
+   {
+    "id": "2601.08331v1",
+    "title": "CLaS-Bench: A Cross-Lingual Alignment and Steering Benchmark",
+    "published": "2026-01-13",
+    "summary": "Understanding and controlling the behavior of large language models (LLMs) is an increasingly important topic in multilingual NLP. Beyond prompting or fine-tuning, , i.e.,~manipulating internal representations during inference, has emerged as a more efficient and interpretable technique for adapting models to a target language. Yet, no dedicated benchmarks or evaluation protocols exist to quantify",
+    "authors": [
+     "Daniil Gurgurov",
+     "Yusser Al Ghussin",
+     "Tanja Baeumel",
+     "Cheng-Ting Chou",
+     "Patrick Schramowski",
+     "Marius Mosbach"
+    ]
+   },
+   {
+    "id": "2507.22608v3",
+    "title": "Language Arithmetics: Towards Systematic Language Neuron Identification and Manipulation",
+    "published": "2025-07-30",
+    "summary": "Large language models (LLMs) exhibit strong multilingual abilities, yet the neural mechanisms behind language-specific processing remain unclear. We analyze language-specific neurons in Llama-3.1-8B, Mistral-Nemo-12B, and Aya-Expanse-8B & 32B across 21 typologically diverse languages, identifying neurons that control language behavior. Using the Language Activation Probability Entropy (LAPE) metho",
+    "authors": [
+     "Daniil Gurgurov",
+     "Katharina Trinley",
+     "Yusser Al Ghussin",
+     "Tanja Baeumel",
+     "Josef van Genabith",
+     "Simon Ostermann"
+    ]
+   },
+   {
+    "id": "2409.19523v1",
+    "title": "LANDeRMT: Detecting and Routing Language-Aware Neurons for Selectively Finetuning LLMs to Machine Translation",
+    "published": "2024-09-29",
+    "summary": "Recent advancements in large language models (LLMs) have shown promising results in multilingual translation even with limited bilingual supervision. The major challenges are catastrophic forgetting and parameter interference for finetuning LLMs when provided parallel training data. To address these challenges, we propose LANDeRMT, a \\textbf{L}anguage-\\textbf{A}ware \\textbf{N}euron \\textbf{De}tect",
+    "authors": [
+     "Shaolin Zhu",
+     "Leiyu Pan",
+     "Bo Li",
+     "Deyi Xiong"
+    ]
+   },
+   {
+    "id": "2601.04664v2",
+    "title": "CRANE: Causal Relevance Analysis of Language-Specific Neurons in Multilingual Large Language Models",
+    "published": "2026-01-08",
+    "summary": "Multilingual large language models (LLMs) achieve strong performance across languages, yet how language capabilities are organized at the neuron level remains poorly understood. Prior work has identified language-related neurons mainly through activation-based heuristics, which conflate language preference with functional importance. We propose CRANE, a relevance-based analysis framework that rede",
+    "authors": [
+     "Yifan Le",
+     "Yunliang Li"
+    ]
+   },
+   {
+    "id": "2603.05046v1",
+    "title": "NeuronMoE: Neuron-Guided Mixture-of-Experts for Efficient Multilingual LLM Extension",
+    "published": "2026-03-05",
+    "summary": "Extending large language models to low-resource languages is essential for global accessibility, but training separate models per language is prohibitively expensive. Mixture-of-Experts (MoE) architectures address this by adding sparse language-specific parameters, but determining how many experts each layer needs remains an open question. Current approaches allocate experts based on layer-level s",
+    "authors": [
+     "Rongzhi Li",
+     "Hitomi Yanaka"
+    ]
+   },
+   {
+    "id": "2508.17078v2",
+    "title": "Linguistic Neuron Overlap Patterns to Facilitate Cross-lingual Transfer on Low-resource Languages",
+    "published": "2025-08-23",
+    "summary": "The current Large Language Models (LLMs) face significant challenges in improving their performance on low-resource languages and urgently need data-efficient methods without costly fine-tuning. From the perspective of language-bridge, we propose a simple yet effective method, namely BridgeX-ICL, to improve the zero-shot Cross-lingual In-Context Learning (X-ICL) for low-resource languages. Unlike ",
+    "authors": [
+     "Yuemei Xu",
+     "Kexin Xu",
+     "Jian Zhou",
+     "Ling Hu",
+     "Lin Gui"
+    ]
+   },
+   {
+    "id": "2602.00945v2",
+    "title": "Neural FOXP2 -- Language Specific Neuron Steering for Targeted Language Improvement in LLMs",
+    "published": "2026-02-01",
+    "summary": "LLMs are multilingual by training, yet their lingua franca is often English, reflecting English language dominance in pretraining. Other languages remain in parametric memory but are systematically suppressed. We argue that language defaultness is governed by a sparse, low-rank control circuit, language neurons, that can be mechanistically isolated and safely steered. We introduce Neural FOXP2, th",
+    "authors": [
+     "Anusa Saha",
+     "Tanmay Joshi",
+     "Vinija Jain",
+     "Aman Chadha",
+     "Amitava Das"
+    ]
+   }
+  ]
+ },
+ "Q9_subword_crosslingual": {
+  "query": "abs:\"subword\" AND abs:\"cross-lingual\" AND abs:\"transfer\"",
+  "n": 25,
+  "items": [
+   {
+    "id": "2403.20157v1",
+    "title": "A Systematic Analysis of Subwords and Cross-Lingual Transfer in Multilingual Translation",
+    "published": "2024-03-29",
+    "summary": "Multilingual modelling can improve machine translation for low-resource languages, partly through shared subword representations. This paper studies the role of subword segmentation in cross-lingual transfer. We systematically compare the efficacy of several subword methods in promoting synergy and preventing interference across different linguistic typologies. Our findings show that subword regul",
+    "authors": [
+     "Francois Meyer",
+     "Jan Buys"
+    ]
+   },
+   {
+    "id": "2506.01535v1",
+    "title": "Dictionaries to the Rescue: Cross-Lingual Vocabulary Transfer for Low-Resource Languages Using Bilingual Dictionaries",
+    "published": "2025-06-02",
+    "summary": "Cross-lingual vocabulary transfer plays a promising role in adapting pre-trained language models to new languages, including low-resource languages. Existing approaches that utilize monolingual or parallel corpora face challenges when applied to languages with limited resources. In this work, we propose a simple yet effective vocabulary transfer method that utilizes bilingual dictionaries, which a",
+    "authors": [
+     "Haruki Sakajo",
+     "Yusuke Ide",
+     "Justin Vasselli",
+     "Yusuke Sakai",
+     "Yingtao Tian",
+     "Hidetaka Kamigaito"
+    ]
+   },
+   {
+    "id": "2109.04556v1",
+    "title": "Subword Mapping and Anchoring across Languages",
+    "published": "2021-09-09",
+    "summary": "State-of-the-art multilingual systems rely on shared vocabularies that sufficiently cover all considered languages. To this end, a simple and frequently used approach makes use of subword vocabularies constructed jointly over several languages. We hypothesize that such vocabularies are suboptimal due to false positives (identical subwords with different meanings across languages) and false negativ",
+    "authors": [
+     "Giorgos Vernikos",
+     "Andrei Popescu-Belis"
+    ]
+   },
+   {
+    "id": "2101.10649v1",
+    "title": "Analyzing Zero-shot Cross-lingual Transfer in Supervised NLP Tasks",
+    "published": "2021-01-26",
+    "summary": "In zero-shot cross-lingual transfer, a supervised NLP task trained on a corpus in one language is directly applicable to another language without any additional training. A source of cross-lingual transfer can be as straightforward as lexical overlap between languages (e.g., use of the same scripts, shared subwords) that naturally forces text embeddings to occupy a similar representation space. Re",
+    "authors": [
+     "Hyunjin Choi",
+     "Judong Kim",
+     "Seongho Joe",
+     "Seungjai Min",
+     "Youngjune Gwon"
+    ]
+   },
+   {
+    "id": "2502.06468v1",
+    "title": "Beyond Literal Token Overlap: Token Alignability for Multilinguality",
+    "published": "2025-02-10",
+    "summary": "Previous work has considered token overlap, or even similarity of token distributions, as predictors for multilinguality and cross-lingual knowledge transfer in language models. However, these very literal metrics assign large distances to language pairs with different scripts, which can nevertheless show good cross-linguality. This limits the explanatory strength of token overlap for knowledge tr",
+    "authors": [
+     "Katharina Hämmerl",
+     "Tomasz Limisiewicz",
+     "Jindřich Libovický",
+     "Alexander Fraser"
+    ]
+   },
+   {
+    "id": "2106.08226v1",
+    "title": "Consistency Regularization for Cross-Lingual Fine-Tuning",
+    "published": "2021-06-15",
+    "summary": "Fine-tuning pre-trained cross-lingual language models can transfer task-specific supervision from one language to the others. In this work, we propose to improve cross-lingual fine-tuning with consistency regularization. Specifically, we use example consistency regularization to penalize the prediction sensitivity to four types of data augmentations, i.e., subword sampling, Gaussian noise, code-sw",
+    "authors": [
+     "Bo Zheng",
+     "Li Dong",
+     "Shaohan Huang",
+     "Wenhui Wang",
+     "Zewen Chi",
+     "Saksham Singhal"
+    ]
+   },
+   {
+    "id": "1812.09617v4",
+    "title": "Exploiting Cross-Lingual Subword Similarities in Low-Resource Document Classification",
+    "published": "2018-12-22",
+    "summary": "Text classification must sometimes be applied in a low-resource language with no labeled training data. However, training data may be available in a related language. We investigate whether character-level knowledge transfer from a related language helps text classification. We present a cross-lingual document classification framework (CACO) that exploits cross-lingual subword similarity by jointl",
+    "authors": [
+     "Mozhi Zhang",
+     "Yoshinari Fujinuma",
+     "Jordan Boyd-Graber"
+    ]
+   },
+   {
+    "id": "2509.18750v2",
+    "title": "False Friends Are Not Foes: Investigating Vocabulary Overlap in Multilingual Language Models",
+    "published": "2025-09-23",
+    "summary": "Subword tokenizers trained on multilingual corpora naturally produce overlapping tokens across languages. Does token overlap facilitate cross-lingual transfer or instead introduce interference between languages? Prior work offers mixed evidence, partly due to varied setups and confounders, such as token frequency or subword segmentation granularity. To address this question, we devise a controlled",
+    "authors": [
+     "Julie Kallini",
+     "Dan Jurafsky",
+     "Christopher Potts",
+     "Martijn Bartelds"
+    ]
+   },
+   {
+    "id": "2012.09544v2",
+    "title": "The effectiveness of unsupervised subword modeling with autoregressive and cross-lingual phone-aware networks",
+    "published": "2020-12-17",
+    "summary": "This study addresses unsupervised subword modeling, i.e., learning acoustic feature representations that can distinguish between subword units of a language. We propose a two-stage learning framework that combines self-supervised learning and cross-lingual knowledge transfer. The framework consists of autoregressive predictive coding (APC) as the front-end and a cross-lingual deep neural network (",
+    "authors": [
+     "Siyuan Feng",
+     "Odette Scharenborg"
+    ]
+   },
+   {
+    "id": "2411.04530v2",
+    "title": "Tomato, Tomahto, Tomate: Do Multilingual Language Models Understand Based on Subword-Level Semantic Concepts?",
+    "published": "2024-11-07",
+    "summary": "Human understanding of text depends on general semantic concepts of words rather than their superficial forms. To what extent does our human intuition transfer to language models? In this work, we study the degree to which current multilingual language models (mLMs) understand based on subword-level semantic concepts. To this end, we form \"semantic tokens\" by merging the semantically similar subwo",
+    "authors": [
+     "Crystina Zhang",
+     "Jing Lu",
+     "Vinh Q. Tran",
+     "Tal Schuster",
+     "Donald Metzler",
+     "Jimmy Lin"
+    ]
+   },
+   {
+    "id": "2511.09197v2",
+    "title": "The Learning Dynamics of Subword Segmentation for Morphologically Diverse Languages",
+    "published": "2025-11-12",
+    "summary": "Subword segmentation is typically applied in preprocessing and stays fixed during training. Alternatively, it can be learned during training to optimise the training objective. In this paper we study the learning dynamics of subword segmentation: if a language model can dynamically optimise tokenisation, how do its subwords evolve during pretraining and finetuning? To explore this, we extend the s",
+    "authors": [
+     "Francois Meyer",
+     "Jan Buys"
+    ]
+   },
+   {
+    "id": "1910.11856v3",
+    "title": "On the Cross-lingual Transferability of Monolingual Representations",
+    "published": "2019-10-25",
+    "summary": "State-of-the-art unsupervised multilingual models (e.g., multilingual BERT) have been shown to generalize in a zero-shot cross-lingual setting. This generalization ability has been attributed to the use of a shared subword vocabulary and joint training across multiple languages giving rise to deep multilingual abstractions. We evaluate this hypothesis by designing an alternative approach that tran",
+    "authors": [
+     "Mikel Artetxe",
+     "Sebastian Ruder",
+     "Dani Yogatama"
+    ]
+   },
+   {
+    "id": "2103.08490v2",
+    "title": "Multi-view Subword Regularization",
+    "published": "2021-03-15",
+    "summary": "Multilingual pretrained representations generally rely on subword segmentation algorithms to create a shared multilingual vocabulary. However, standard heuristic algorithms often lead to sub-optimal segmentation, especially for languages with limited amounts of data. In this paper, we take two major steps towards alleviating this problem. First, we demonstrate empirically that applying existing su",
+    "authors": [
+     "Xinyi Wang",
+     "Sebastian Ruder",
+     "Graham Neubig"
+    ]
+   },
+   {
+    "id": "2602.04241v2",
+    "title": "Tokenization and Morphological Fidelity in Uralic NLP: A Cross-Lingual Evaluation",
+    "published": "2026-02-04",
+    "summary": "Subword tokenization critically affects Natural Language Processing (NLP) performance, yet its behavior in morphologically rich and low-resource language families remains under-explored. This study systematically compares three subword paradigms -- Byte Pair Encoding (BPE), Overlap BPE (OBPE), and Unigram Language Model -- across six Uralic languages with varying resource availability and typologi",
+    "authors": [
+     "Nuo Xu",
+     "Ahrii Kim"
+    ]
+   },
+   {
+    "id": "2305.05214v2",
+    "title": "CharSpan: Utilizing Lexical Similarity to Enable Zero-Shot Machine Translation for Extremely Low-resource Languages",
+    "published": "2023-05-09",
+    "summary": "We address the task of machine translation (MT) from extremely low-resource language (ELRL) to English by leveraging cross-lingual transfer from 'closely-related' high-resource language (HRL). The development of an MT system for ELRL is challenging because these languages typically lack parallel corpora and monolingual corpora, and their representations are absent from large multilingual language ",
+    "authors": [
+     "Kaushal Kumar Maurya",
+     "Rahul Kejriwal",
+     "Maunendra Sankar Desarkar",
+     "Anoop Kunchukuttan"
+    ]
+   },
+   {
+    "id": "2305.14280v2",
+    "title": "Multilingual Pixel Representations for Translation and Effective Cross-lingual Transfer",
+    "published": "2023-05-23",
+    "summary": "We introduce and demonstrate how to effectively train multilingual machine translation models with pixel representations. We experiment with two different data settings with a variety of language and script coverage, demonstrating improved performance compared to subword embeddings. We explore various properties of pixel representations such as parameter sharing within and across scripts to better",
+    "authors": [
+     "Elizabeth Salesky",
+     "Neha Verma",
+     "Philipp Koehn",
+     "Matt Post"
+    ]
+   },
+   {
+    "id": "2305.03207v1",
+    "title": "Investigating Lexical Sharing in Multilingual Machine Translation for Indian Languages",
+    "published": "2023-05-04",
+    "summary": "Multilingual language models have shown impressive cross-lingual transfer ability across a diverse set of languages and tasks. To improve the cross-lingual ability of these models, some strategies include transliteration and finer-grained segmentation into characters as opposed to subwords. In this work, we investigate lexical sharing in multilingual machine translation (MT) from Hindi, Gujarati, ",
+    "authors": [
+     "Sonal Sannigrahi",
+     "Rachel Bawden"
+    ]
+   },
+   {
+    "id": "2205.11490v3",
+    "title": "Local Byte Fusion for Neural Machine Translation",
+    "published": "2022-05-23",
+    "summary": "Subword tokenization schemes are the dominant technique used in current NLP models. However, such schemes can be rigid and tokenizers built on one corpus do not adapt well to other parallel corpora. It has also been observed that in multilingual corpora, subword tokenization schemes over-segment low-resource languages leading to a drop in translation performance. A simple alternative to subword to",
+    "authors": [
+     "Makesh Narsimhan Sreedhar",
+     "Xiangpeng Wan",
+     "Yu Cheng",
+     "Junjie Hu"
+    ]
+   },
+   {
+    "id": "2608.09356v1",
+    "title": "Universal or Language-Family-Specific Script Unification for Cross-Lingual Transfer? A Case Study on Turkic Languages",
+    "published": "2026-08-10",
+    "summary": "Closely related languages written in different scripts expose little surface overlap to multilingual models, limiting cross-lingual transfer. We compare two approaches to script unification: the general-purpose uroman romanizer and the family-specific Common Turkic Script (CTS). We train matched fastText models on transliterated Wikipedia corpora from 11 Turkic languages and evaluate them on WikiA",
+    "authors": [
+     "Zijie Zhang"
+    ]
+   },
+   {
+    "id": "2210.07111v1",
+    "title": "A Multi-dimensional Evaluation of Tokenizer-free Multilingual Pretrained Models",
+    "published": "2022-10-13",
+    "summary": "Recent work on tokenizer-free multilingual pretrained models show promising results in improving cross-lingual transfer and reducing engineering overhead (Clark et al., 2022; Xue et al., 2022). However, these works mainly focus on reporting accuracy on a limited set of tasks and data settings, placing less emphasis on other important factors when tuning and deploying the models in practice, such a",
+    "authors": [
+     "Jimin Sun",
+     "Patrick Fernandes",
+     "Xinyi Wang",
+     "Graham Neubig"
+    ]
+   },
+   {
+    "id": "2504.02122v2",
+    "title": "Overcoming Vocabulary Constraints with Pixel-level Fallback",
+    "published": "2025-04-02",
+    "summary": "Subword tokenization requires balancing computational efficiency and vocabulary coverage, which often leads to suboptimal performance on languages and scripts not prioritized during training. We propose to augment pretrained language models with a vocabulary-free encoder that generates input embeddings from text rendered as pixels. Through experiments on English-centric language models, we demonst",
+    "authors": [
+     "Jonas F. Lotz",
+     "Hendra Setiawan",
+     "Stephan Peitz",
+     "Yova Kementchedjhieva"
+    ]
+   },
+   {
+    "id": "2601.05776v1",
+    "title": "One Script Instead of Hundreds? On Pretraining Romanized Encoder Language Models",
+    "published": "2026-01-09",
+    "summary": "Exposing latent lexical overlap, script romanization has emerged as an effective strategy for improving cross-lingual transfer (XLT) in multilingual language models (mLMs). Most prior work, however, focused on setups that favor romanization the most: (1) transfer from high-resource Latin-script to low-resource non-Latin-script languages and/or (2) between genealogically closely related languages w",
+    "authors": [
+     "Benedikt Ebing",
+     "Lennart Keller",
+     "Goran Glavaš"
+    ]
+   },
+   {
+    "id": "2112.06598v2",
+    "title": "WECHSEL: Effective initialization of subword embeddings for cross-lingual transfer of monolingual language models",
+    "published": "2021-12-13",
+    "summary": "Large pretrained language models (LMs) have become the central building block of many NLP applications. Training these models requires ever more computational resources and most of the existing models are trained on English text only. It is exceedingly expensive to train these models in other languages. To alleviate this problem, we introduce a novel method -- called WECHSEL -- to efficiently and ",
+    "authors": [
+     "Benjamin Minixhofer",
+     "Fabian Paischer",
+     "Navid Rekabsaz"
+    ]
+   },
+   {
+    "id": "2505.24561v1",
+    "title": "Improving Language and Modality Transfer in Translation by Character-level Modeling",
+    "published": "2025-05-30",
+    "summary": "Current translation systems, despite being highly multilingual, cover only 5% of the world's languages. Expanding language coverage to the long-tail of low-resource languages requires data-efficient methods that rely on cross-lingual and cross-modal knowledge transfer. To this end, we propose a character-based approach to improve adaptability to new languages and modalities. Our method leverages S",
+    "authors": [
+     "Ioannis Tsiamas",
+     "David Dale",
+     "Marta R. Costa-jussà"
+    ]
+   },
+   {
+    "id": "2504.16977v1",
+    "title": "Tokenization Matters: Improving Zero-Shot NER for Indic Languages",
+    "published": "2025-04-23",
+    "summary": "Tokenization is a critical component of Natural Language Processing (NLP), especially for low resource languages, where subword segmentation influences vocabulary structure and downstream task accuracy. Although Byte Pair Encoding (BPE) is a standard tokenization method in multilingual language models, its suitability for Named Entity Recognition (NER) in low resource Indic languages remains under",
+    "authors": [
+     "Priyaranjan Pattnayak",
+     "Hitesh Laxmichand Patel",
+     "Amit Agarwal"
+    ]
+   }
+  ]
+ },
+ "Q10_language_steering": {
+  "query": "abs:\"language steering\" OR abs:\"language identity\" AND abs:\"latent space\"",
+  "n": 11,
+  "items": [
+   {
+    "id": "2510.13849v3",
+    "title": "Language steering in latent space to mitigate unintended code-switching",
+    "published": "2025-10-11",
+    "summary": "Multilingual Large Language Models (LLMs) often exhibit hallucinations such as unintended code-switching, reducing reliability in downstream tasks. We propose latent-space language steering, a lightweight inference-time method that identifies language directions via Principal Component Analysis (PCA) on parallel translations and steers token embeddings along these axes to control language identity",
+    "authors": [
+     "Andrey Goncharov",
+     "Nikolai Kondusov",
+     "Alexey Zaytsev"
+    ]
+   },
+   {
+    "id": "2607.21016v1",
+    "title": "CultureTalk-ID: A Multi-Task Dialogue Benchmark for Cultural Commonsense in Indonesian Local Languages",
+    "published": "2026-07-23",
+    "summary": "Culture is lived through conversation, yet existing Indonesian cultural commonsense benchmarks evaluate LLMs on short and isolated prompts, stripping away the dialogic context in which cultural nuances actually surface. We introduce CultureTalk-ID, the first dialogue-based benchmark for cultural commonsense in Indonesian and its local languages, comprising 4,496 culturally grounded dialogues acros",
+    "authors": [
+     "Muhammad Dehan Al Kautsar",
+     "Salsabila Pranida",
+     "Bilal Elbouardi",
+     "Fajri Koto"
+    ]
+   },
+   {
+    "id": "2509.14814v1",
+    "title": "ReCoVeR the Target Language: Language Steering without Sacrificing Task Performance",
+    "published": "2025-09-18",
+    "summary": "As they become increasingly multilingual, Large Language Models (LLMs) exhibit more language confusion, i.e., they tend to generate answers in a language different from the language of the prompt or the answer language explicitly requested by the user. In this work, we propose ReCoVeR (REducing language COnfusion in VEctor Representations), a novel lightweight approach for reducing language confus",
+    "authors": [
+     "Hannah Sterz",
+     "Fabian David Schmidt",
+     "Goran Glavaš",
+     "Ivan Vulić"
+    ]
+   },
+   {
+    "id": "2506.03292v1",
+    "title": "HyperSteer: Activation Steering at Scale with Hypernetworks",
+    "published": "2025-06-03",
+    "summary": "Steering language models (LMs) by modifying internal activations is a popular approach for controlling text generation. Unsupervised dictionary learning methods, e.g., sparse autoencoders, can be scaled to produce many steering vectors, but lack guarantees on the individual efficacy of each vector and control over the coverage of relevant steering tasks. In contrast, supervised methods for constru",
+    "authors": [
+     "Jiuding Sun",
+     "Sidharth Baskaran",
+     "Zhengxuan Wu",
+     "Michael Sklar",
+     "Christopher Potts",
+     "Atticus Geiger"
+    ]
+   },
+   {
+    "id": "2507.22581v3",
+    "title": "Unveiling the Influence of Amplifying Language-Specific Neurons",
+    "published": "2025-07-30",
+    "summary": "Language-specific neurons in LLMs that strongly correlate with individual languages have been shown to influence model behavior by deactivating them. However, their role in amplification remains underexplored. This work investigates the effect of amplifying language-specific neurons through interventions across 18 languages, including low-resource ones, using three models primarily trained in diff",
+    "authors": [
+     "Inaya Rahmanisa",
+     "Lyzander Marciano Andrylie",
+     "Mahardika Krisna Ihsani",
+     "Alfan Farizki Wicaksono",
+     "Haryo Akbarianto Wibowo",
+     "Alham Fikri Aji"
+    ]
+   },
+   {
+    "id": "2507.13410v2",
+    "title": "Causal Language Control in Multilingual Transformers via Sparse Feature Steering",
+    "published": "2025-07-17",
+    "summary": "Deterministically controlling the target generation language of large multilingual language models (LLMs) remains a fundamental challenge, particularly in zero-shot settings where neither explicit language prompts nor fine-tuning are available. In this work, we investigate whether sparse autoencoder (SAE) features, previously shown to correlate with interpretable model behaviors, can be leveraged ",
+    "authors": [
+     "Cheng-Ting Chou",
+     "George Liu",
+     "Jessica Sun",
+     "Cole Blondin",
+     "Kevin Zhu",
+     "Vasu Sharma"
+    ]
+   },
+   {
+    "id": "2606.18389v1",
+    "title": "Want Better Synthetic Data? Steer It: Activation Steering for Low-Resource Language Generation",
+    "published": "2026-06-16",
+    "summary": "Large language models (LLMs) have become an effective tool for synthetic data generation, including for low-resource languages, where generated data can improve downstream task performance. Current best-performing approaches typically rely on few-shot prompting with target-language examples, which increases inference costs and may reduce diversity through lexical anchoring. In this work, we invest",
+    "authors": [
+     "Jan Cegin",
+     "Daniil Gurgurov",
+     "Yusser Al Ghussin",
+     "Simon Ostermann"
+    ]
+   },
+   {
+    "id": "2411.03409v1",
+    "title": "STEER: Flexible Robotic Manipulation via Dense Language Grounding",
+    "published": "2024-11-05",
+    "summary": "The complexity of the real world demands robotic systems that can intelligently adapt to unseen situations. We present STEER, a robot learning framework that bridges high-level, commonsense reasoning with precise, flexible low-level control. Our approach translates complex situational awareness into actionable low-level behavior through training language-grounded policies with dense annotation. By",
+    "authors": [
+     "Laura Smith",
+     "Alex Irpan",
+     "Montserrat Gonzalez Arenas",
+     "Sean Kirmani",
+     "Dmitry Kalashnikov",
+     "Dhruv Shah"
+    ]
+   },
+   {
+    "id": "2605.23036v1",
+    "title": "Multilingual Steering by Design: Multilingual Sparse Autoencoders and Principled Layer Selection",
+    "published": "2026-05-21",
+    "summary": "Sparse autoencoders (SAEs) enable feature-level mechanistic interpretability and activation steering in large language models (LLMs), but SAE-based language control remains unreliable in multilingual settings: most SAEs are trained on English-only data, and steering layers are chosen heuristically. We address these limitations by advancing a principled, mechanistic account of multilingual language",
+    "authors": [
+     "Yusser Al Ghussin",
+     "Daniil Gurgurov",
+     "Tanja Baeumel",
+     "Josef van Genabith",
+     "Patrick Schramowski",
+     "Simon Ostermann"
+    ]
+   },
+   {
+    "id": "2606.12299v1",
+    "title": "Learning What to Say to Your VLA: Mostly Harmless Vision Language Action Model Steering",
+    "published": "2026-06-10",
+    "summary": "Vision-Language-Action (VLA) models provide a natural language interface to robot control, but the mapping from language to behavior is often brittle and unintuitive: semantically similar instructions can induce drastically different behaviors, while some capabilities may not be elicitable through prompting alone. As a result, both human instructions and zero-shot language models can fail to relia",
+    "authors": [
+     "Hyun Joe Jeong",
+     "Gokul Swamy",
+     "Andrea Bajcsy"
+    ]
+   },
+   {
+    "id": "2602.03973v1",
+    "title": "VLS: Steering Pretrained Robot Policies via Vision-Language Models",
+    "published": "2026-02-03",
+    "summary": "Why do pretrained diffusion or flow-matching policies fail when the same task is performed near an obstacle, on a shifted support surface, or amid mild clutter? Such failures rarely reflect missing motor skills; instead, they expose a limitation of imitation learning under train-test shifts, where action generation is tightly coupled to training-specific spatial configurations and task specificati",
+    "authors": [
+     "Shuo Liu",
+     "Ishneet Sukhvinder Singh",
+     "Yiqing Xu",
+     "Jiafei Duan",
+     "Ranjay Krishna"
+    ]
+   }
+  ]
+ },
+ "Q11_script_mixing": {
+  "query": "all:\"script mixing\" AND all:\"generation\"",
+  "n": 1,
+  "items": [
+   {
+    "id": "2309.02915v2",
+    "title": "Persona-aware Generative Model for Code-mixed Language",
+    "published": "2023-09-06",
+    "summary": "Code-mixing and script-mixing are prevalent across online social networks and multilingual societies. However, a user's preference toward code-mixing depends on the socioeconomic status, demographics of the user, and the local context, which existing generative models mostly ignore while generating code-mixed texts. In this work, we make a pioneering attempt to develop a persona-aware generative m",
+    "authors": [
+     "Ayan Sengupta",
+     "Md Shad Akhtar",
+     "Tanmoy Chakraborty"
+    ]
+   }
+  ]
+ },
+ "Q12_lang_consistency_reward": {
+  "query": "all:\"language consistency reward\"",
+  "n": 3,
+  "items": [
+   {
+    "id": "2506.05850v3",
+    "title": "Cross-lingual Collapse: How Language-Centric Foundation Models Shape Reasoning in Large Language Models",
+    "published": "2025-06-06",
+    "summary": "Reinforcement learning with verifiable reward (RLVR) has been instrumental in eliciting strong reasoning capabilities from large language models (LLMs) via long chains of thought (CoT). During RLVR training, we formalize and systemically study an empirical phenomenon whereby a multilingual model's CoT reverts to its dominant pre-training language (e.g., English) even when prompted in another langu",
+    "authors": [
+     "Cheonbok Park",
+     "Jeonghoon Kim",
+     "Joosung Lee",
+     "Sanghwan Bae",
+     "Jaegul Choo",
+     "Kang Min Yoo"
+    ]
+   },
+   {
+    "id": "2507.05418v2",
+    "title": "Learn Globally, Speak Locally: Bridging the Gaps in Multilingual Reasoning",
+    "published": "2025-07-07",
+    "summary": "Large Language Models (LLMs) have achieved strong performance in domains like mathematics, factual question answering, and code generation, yet their ability to reason on these tasks in different languages remains underdeveloped. Especially for low-resource languages such as Swahili or Thai, LLMs can often misinterpret prompts or default to reasoning in English. This implicit bias toward high-reso",
+    "authors": [
+     "Jaedong Hwang",
+     "Kumar Tanmay",
+     "Seok-Jin Lee",
+     "Ayush Agrawal",
+     "Hamid Palangi",
+     "Kumar Ayush"
+    ]
+   },
+   {
+    "id": "2606.31648v1",
+    "title": "Think in English, Answer in Korean: Efficient Adaptation of Multilingual Tool-Using Agents",
+    "published": "2026-06-30",
+    "summary": "We present LuckyStar 111B, a 111B-parameter hybrid reasoning model developed through a collaboration between Cohere and LG CNS for Korean-English enterprise agents under practical memory and serving constraints. The model trains from Cohere's fully post-trained Command A model rather than a new pretraining run, and uses preamble conditioning to switch between concise non-reasoning behavior and lon",
+    "authors": [
+     "Utsav Garg",
+     "Sungjin Hong",
+     "Jason Jung",
+     "Justin Lee",
+     "Shaan Desai",
+     "Joon Hee Kim"
+    ]
+   }
+  ]
+ }
+}

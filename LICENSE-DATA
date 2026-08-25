@@ -1,0 +1,36 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Minghe Huang
+
+The datasets in this repository -- specifically the contents of
+`experiment/raw_samples/`, `experiment/raw_samples_r2/`,
+`experiment/annotation/`, `experiment/annotation_amb/`,
+`experiment/annotation_h5/`, and the generated `*.json`, `*.jsonl` and `*.csv`
+files under `experiment/` -- are licensed under the Creative Commons
+Attribution 4.0 International License.
+
+You are free to:
+
+  Share  -- copy and redistribute the material in any medium or format
+  Adapt  -- remix, transform, and build upon the material for any purpose,
+            even commercially
+
+Under the following terms:
+
+  Attribution -- You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. You may do so in any reasonable
+  manner, but not in any way that suggests the licensor endorses you or your
+  use.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+NOTE ON PROVENANCE: The raw samples are verbatim output produced by commercial
+large language models in response to the prompts recorded in
+`experiment/prompts/`. They are redistributed here as research data documenting
+model behaviour. Users should consult the terms of service of the respective
+model providers before relying on this material for purposes other than
+research and verification.
+
+Source code in this repository is licensed separately under the MIT License;
+see LICENSE.

@@ -1,0 +1,246 @@
+{
+ "G1_word_level_granularity": {
+  "query": "all:\"word-level\" AND all:\"language confusion\"",
+  "items": []
+ },
+ "G2_intraword": {
+  "query": "all:\"intra-word\" AND all:\"code-switching\"",
+  "items": [
+   [
+    "1904.01989v1",
+    "2019-04-03",
+    "Subword-Level Language Identification for Intra-Word Code-Switching"
+   ],
+   [
+    "2501.09512v2",
+    "2025-01-16",
+    "PIER: A Novel Metric for Evaluating What Matters in Code-Switching"
+   ],
+   [
+    "2410.13318v1",
+    "2024-10-17",
+    "Computational Approaches to Arabic-English Code-Switching"
+   ]
+  ]
+ },
+ "G3_morphological_cs": {
+  "query": "abs:\"morphological\" AND abs:\"code-switching\" AND abs:\"generation\"",
+  "items": [
+   [
+    "2606.21990v1",
+    "2026-06-20",
+    "Adding Robust Code-Switching Capabilities to High Performance Multilingual ASR"
+   ],
+   [
+    "2502.14911v2",
+    "2025-02-19",
+    "Batayan: A Filipino NLP benchmark for evaluating Large Language Models"
+   ],
+   [
+    "2507.13390v1",
+    "2025-07-16",
+    "PARAM-1 BharatGen 2.9B Model"
+   ],
+   [
+    "2502.17364v2",
+    "2025-02-24",
+    "Bridging Gaps in Natural Language Processing for Yorùbá: A Systematic Review of a Decade of Progress and Prospects"
+   ]
+  ]
+ },
+ "G4_transliteration_mixing": {
+  "query": "abs:\"transliteration\" AND abs:\"code-mixed\" AND abs:\"large language model\"",
+  "items": [
+   [
+    "2509.02514v1",
+    "2025-09-02",
+    "Comparative Study of Pre-Trained BERT and Large Language Models for Code-Mixed Named Entity Recognition"
+   ],
+   [
+    "2511.22769v1",
+    "2025-11-27",
+    "Modeling Romanized Hindi and Bengali: Dataset Creation and Multilingual LLM Integration"
+   ],
+   [
+    "2506.12744v1",
+    "2025-06-15",
+    "Rethinking Hate Speech Detection on Social Media: Can LLMs Replace Traditional Models?"
+   ],
+   [
+    "2602.21608v2",
+    "2026-02-25",
+    "MixSarc: A Bangla-English Code-Mixed Corpus for Implicit Meaning Identification"
+   ],
+   [
+    "2403.05434v2",
+    "2024-03-08",
+    "Cost-Performance Optimization for Processing Low-Resource Language Tasks Using Commercial LLMs"
+   ]
+  ]
+ },
+ "G5_closed_source_multiling": {
+  "query": "abs:\"proprietary models\" AND abs:\"multilingual\" AND abs:\"evaluation\"",
+  "items": [
+   [
+    "2605.28710v1",
+    "2026-05-27",
+    "Towards Reliable Multilingual LLMs-as-a-Judge: An Empirical Study"
+   ],
+   [
+    "2507.01853v5",
+    "2025-07-02",
+    "Eka-Eval: An Evaluation Framework for Low-Resource Multilingual Large Language Models"
+   ],
+   [
+    "2507.06774v2",
+    "2025-07-09",
+    "Checklist Engineering Empowers Multilingual LLM Judges"
+   ],
+   [
+    "2410.13394v2",
+    "2024-10-17",
+    "Cross-Lingual Auto Evaluation for Assessing Multilingual LLMs"
+   ],
+   [
+    "2509.06065v1",
+    "2025-09-07",
+    "KatotohananQA: Evaluating Truthfulness of Large Language Models in Filipino"
+   ],
+   [
+    "2607.17173v1",
+    "2026-07-19",
+    "KyrgyzLLM-Bench: Benchmarking Kyrgyz Language Understanding"
+   ],
+   [
+    "2505.18951v2",
+    "2025-05-25",
+    "BnMMLU: Measuring Massive Multitask Language Understanding in Bengali"
+   ],
+   [
+    "2412.03304v2",
+    "2024-12-04",
+    "Global MMLU: Understanding and Addressing Cultural and Linguistic Biases in Multilingual Evaluation"
+   ],
+   [
+    "2503.07833v1",
+    "2025-03-10",
+    "HalluVerse25: Fine-grained Multilingual Benchmark Dataset for LLM Hallucinations"
+   ],
+   [
+    "2602.01714v1",
+    "2026-02-02",
+    "MedAraBench: Large-Scale Arabic Medical Question Answering Dataset and Benchmark"
+   ],
+   [
+    "2602.22125v1",
+    "2026-02-25",
+    "IndicIFEval: A Benchmark for Verifiable Instruction-Following Evaluation in 14 Indic Languages"
+   ],
+   [
+    "2410.06396v1",
+    "2024-10-08",
+    "MLissard: Multilingual Long and Simple Sequential Reasoning Benchmarks"
+   ],
+   [
+    "2601.21225v2",
+    "2026-01-29",
+    "MGSM-Pro: A Simple Strategy for Robust Multilingual Mathematical Reasoning Evaluation"
+   ],
+   [
+    "2509.10026v4",
+    "2025-09-12",
+    "LaV-CoT: Language-Aware Visual CoT with Multi-Aspect Reward Optimization for Real-World Multilingual VQA"
+   ],
+   [
+    "2406.06025v1",
+    "2024-06-10",
+    "RepoQA: Evaluating Long Context Code Understanding"
+   ]
+  ]
+ },
+ "G6_semantic_equiv_crossling": {
+  "query": "abs:\"cross-lingual\" AND abs:\"semantic equivalence\" AND abs:\"embedding space\"",
+  "items": [
+   [
+    "2606.26466v1",
+    "2026-06-25",
+    "Soft Token Alignment for Cross-Lingual Reasoning"
+   ]
+  ]
+ },
+ "G7_lang_neutral_repr": {
+  "query": "abs:\"language-neutral\" AND abs:\"representation\" AND abs:\"multilingual\"",
+  "items": [
+   [
+    "2404.12444v1",
+    "2024-04-18",
+    "mOthello: When Do Cross-Lingual Representation Alignment and Cross-Lingual Transfer Emerge in Multilingual Models?"
+   ],
+   [
+    "2004.05160v4",
+    "2020-04-09",
+    "On the Language Neutrality of Pre-trained Multilingual Representations"
+   ],
+   [
+    "2205.12672v2",
+    "2022-05-25",
+    "Discovering Language-neutral Sub-networks in Multilingual Language Models"
+   ],
+   [
+    "2205.10964v2",
+    "2022-05-22",
+    "The Geometry of Multilingual Language Model Representations"
+   ],
+   [
+    "1911.03310v1",
+    "2019-11-08",
+    "How Language-Neutral is Multilingual BERT?"
+   ],
+   [
+    "2409.18199v2",
+    "2024-09-26",
+    "LangSAMP: Language-Script Aware Multilingual Pretraining"
+   ],
+   [
+    "2306.00124v1",
+    "2023-05-31",
+    "Pre-Trained Language-Meaning Models for Multilingual Parsing and Generation"
+   ],
+   [
+    "2509.22123v2",
+    "2025-09-26",
+    "Multilingual Vision-Language Models, A Survey"
+   ],
+   [
+    "2109.06935v2",
+    "2021-09-14",
+    "On the Language-specificity of Multilingual BERT and the Impact of Fine-tuning"
+   ],
+   [
+    "2404.06228v2",
+    "2024-04-09",
+    "Understanding Cross-Lingual Alignment -- A Survey"
+   ],
+   [
+    "2103.07792v2",
+    "2021-03-13",
+    "Multilingual Code-Switching for Zero-Shot Cross-Lingual Intent Prediction and Slot Filling"
+   ],
+   [
+    "2603.02258v1",
+    "2026-02-27",
+    "Universal Conceptual Structure in Neural Translation: Probing NLLB-200's Multilingual Geometry"
+   ]
+  ]
+ },
+ "G8_chinese_english_mixing": {
+  "query": "abs:\"Chinese\" AND abs:\"English\" AND abs:\"language mixing\" AND abs:\"LLM\"",
+  "items": [
+   [
+    "2507.15849v2",
+    "2025-07-21",
+    "The Impact of Language Mixing on Bilingual LLM Reasoning"
+   ]
+  ]
+ }
+}
