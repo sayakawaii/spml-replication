@@ -65,27 +65,26 @@ The three blind annotators are themselves LLMs from the models under test.
 
 ---
 
-## 二、提交前必须处理的两件事
+## 二、提交前必须处理的事
 
-### 1. 数据与代码的公开链接（阻塞项）
+### 1. 数据与代码的公开链接 —— 已解决
 
 arXiv 的格式政策明确要求：**"Links to code or data sets must resolve to a publicly
 available repository"**。
 
-论文中多处声明「全部数据与代码公开」（摘要末尾、第 10 节可复现性、AI 声明第 4 条），
-但**目前没有任何可解析的公开 URL**。这在 moderation 阶段可能被退回。
+已建立公开仓库并在论文中引用：
 
-处理办法二选一：
+> https://github.com/sayakawaii/spml-replication
 
-- **建公开仓库**（推荐）：把 `llm-research/` 传到 GitHub 或 Zenodo，然后在
-  `paper_en.tex` 的 Reproducibility 节和 `paper_zh.tex` 的可复现性节各加一行仓库
-  地址。告诉我地址，我来改并重新编译打包。
-- **改措辞**：如果暂时不公开，需要把「released」改成如实的表述（例如「available
-  from the author on request」）。声明公开却给不出链接，比不声明更容易出问题。
+URL 出现在 5 处：英文摘要末尾、英文第 10 节可复现性、英文复现命令的 `git clone`
+一行、中文摘要末尾、中文可复现性节。仓库为 public，含 1460 个原始样本、两份预注册、
+检测器、三份盲标、逐条判定与分析代码，共 1564 个文件。
 
-1460 个原始样本体积较大，不适合塞进 arXiv 的 ancillary files，所以走外部仓库更合适。
+仍建议补一步 **Zenodo 归档**：GitHub 仓库可被删除或转为私有，而 arXiv 要求链接
+持续可解析。Zenodo 可与 GitHub 集成，打 release 即自动归档并分配永久 DOI。拿到 DOI
+后可在可复现性节再加一行，对没有机构背书的作者尤其有价值。
 
-### 2. 背书（endorsement）
+### 2. 背书（endorsement）—— 未解决
 
 arXiv 在 2026-01-21 收紧了政策：**机构邮箱不再单独构成背书资格**。现在只有两条路：
 
