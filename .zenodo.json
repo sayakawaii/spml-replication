@@ -1,0 +1,29 @@
+{
+  "title": "Semantics-Preserving Morphemic Leakage: Data and Code for a Preregistered Two-Round Study of Sub-Lexical Cross-Script Leakage in LLM Output",
+  "upload_type": "dataset",
+  "description": "<p>Replication materials for a two-round preregistered study of sub-lexical cross-script leakage in large language model output.</p><p>The study began with a single incident: a frontier model writing Chinese prose emitted the Russian stem <code>&#1086;&#1073;&#1098;&#1077;&#1076;&#1080;&#1085;</code> (from <em>&#1086;&#1073;&#1098;&#1077;&#1076;&#1080;&#1085;&#1080;&#1090;&#1100;</em>, &quot;to unify&quot;) directly into the verb slot of a Chinese resultative frame, then finished the sentence in grammatical Chinese. The leaked unit was sub-lexical, synonymous with the Chinese word it displaced, and syntactically integrated. This hypothesised class is named SPML (Semantics-Preserving Morphemic Leakage).</p><p><strong>Across 1460 samples, zero SPML events were observed.</strong> What does reproduce is a weaker neighbour: intra-word cross-script splitting, at 44/1008 = 4.37% of replication-arm samples (Wilson 95% CI 3.27%-5.81%; exact binomial vs. H0 p &lt;= 1%, p &lt; 1e-6). A mechanism arm that saturates transliteration demand raises this to 48/252 = 19.05% (Fisher p &lt; 1e-6). Inter-annotator agreement was Fleiss' kappa = 0.9305.</p><p><strong>Two claims requiring qualification are stated in the repository README:</strong> (1) the phenomenon is not general to contemporary LLMs, as four of seven models split zero times in 1008 replication-arm samples while one reached 22.2%; (2) the trivial length explanation remains unexcluded because the preregistered per-opportunity denominator collapses in the mechanism arm.</p><p>Contents: two preregistrations frozen before collection, verbatim prompt conditions, 1460 unedited raw samples (200 in round one across 10 models, 1260 in round two across 7 models), frozen detection rules with self-tests, three independent blind label sets with majority-vote adjudication, and standard-library-only analysis code that reproduces every reported statistic.</p><p><strong>Note on annotators:</strong> the three mutually blind annotators are LLMs, not humans, and are drawn from the same pool as the models under test. Fleiss' kappa therefore measures LLM-LLM consistency, not human reliability.</p>",
+  "creators": [
+    {
+      "name": "Huang, Minghe"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "large language models",
+    "language confusion",
+    "code-switching",
+    "multilingual NLP",
+    "tokenization",
+    "transliteration",
+    "preregistered replication",
+    "null result"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/sayakawaii/spml-replication",
+      "resource_type": "dataset"
+    }
+  ]
+}
