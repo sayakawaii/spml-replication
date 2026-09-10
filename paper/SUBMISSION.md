@@ -1,7 +1,7 @@
 # arXiv 提交说明
 
-投稿包：`arxiv_submission.tar.gz`（463 KB）。已在干净目录中从压缩包重新编译验证：
-0 错误、0 缺字、37 页。
+投稿包：`arxiv_submission.tar.gz`（465 KB）。已在干净目录中从压缩包重新编译验证：
+0 错误、0 缺字、39 页。
 
 ---
 
@@ -27,7 +27,7 @@ Minghe Huang
 ### Comments（非英文投稿必填，用来声明语言）
 
 ```
-37 pages. Bilingual submission: full English version followed by the Chinese original, per arXiv's non-English language policy. All prompts, 1460 raw samples, detectors, blind annotations and analysis code are released.
+39 pages. Bilingual submission: full English version followed by the Chinese original, per arXiv's non-English language policy. All prompts, 1460 raw samples, detectors, blind annotations and analysis code are released.
 ```
 
 ### 分类
@@ -104,7 +104,7 @@ arXiv 在 2026-01-21 收紧了政策：**机构邮箱不再单独构成背书资
 | 页边距 | 最小 1 英寸 | 1 英寸（geometry） |
 | 行距 | 单倍 | 单倍 |
 | 行号 / 水印 / 边注 / 高亮 | 不允许 | 无 |
-| 英文版在前 | 2026-02-11 起强制 | 英文 1--19 页，中文 20--37 页 |
+| 英文版在前 | 2026-02-11 起强制 | 英文 1--20 页，中文 21--39 页 |
 | 参考文献完整 | 必须 | 22 条，全部经 arXiv API 核验存在且标题作者匹配 |
 | 机器可读 | 必须 | 文本层可提取，多文种例子提取后仍准确 |
 | 源码格式 | LaTeX 优先 | XeLaTeX 源码 + 字体，无预编译 PDF、无 .aux/.log |

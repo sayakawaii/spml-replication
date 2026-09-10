@@ -94,6 +94,20 @@ is not fully established. A human-validated subset is the obvious next step. The
 blind annotation prompt is in `experiment/annotation/blind_prompt.md` so that
 anyone can judge the scheme directly.
 
+## What is deliberately not here
+
+Section 11 of the paper reports four cross-script fragments observed in the
+author's ordinary working sessions, outside the preregistered protocol. Those
+source logs are private engineering sessions containing third-party technical
+material and personal content, so they are **not released**. The paper reports
+the fragments themselves and the frozen detector's verdicts on them, and states
+explicitly that they enter no denominator and that model attribution could not
+be established.
+
+Everything used to compute a reported statistic is in this repository. The
+Section 11 fragments are case reports, not evidence, and nothing in the results
+depends on them.
+
 ## Paper
 
 The manuscript is bilingual: English first, then the Chinese original, as
@@ -139,3 +153,7 @@ See [CITATION.cff](CITATION.cff).
 一次都没断裂，而另一个达到 22.2%）；长度混淆**未被排除**（预注册的每机会分母在机制臂中失效）。
 
 标注者是 LLM 而非人类，且与被测模型有重叠，κ = 0.93 衡量的是 LLM 之间的一致性，不等于人类信度。
+
+论文第 11 节另报告了四例协议之外的野外片段，其源日志为含第三方技术材料与个人材料的
+私人工作会话，故**不予公开**；该节明确说明这些片段不进入任何分母、且模型归属未能确立。
+凡用于计算文中任何统计量的材料，都在本仓库内。

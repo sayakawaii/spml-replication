@@ -1027,6 +1027,74 @@ The practical implication is direct: outputs such as \splitword{\leak{普}ueblo}
 detection, yet they are unambiguous errors to a reader.
 
 % ---------------------------------------------------------------------------
+\section{Incidental In-the-Wild Observations (Outside the Preregistered
+Sample)}
+\label{sec:wild}
+
+The 1460 samples above were elicited under a frozen protocol. Separately, and
+after both rounds had been analysed, we scanned the author's local
+assistant-interaction logs --- ordinary software engineering sessions, with no
+experimental manipulation of any kind --- for non-Latin characters. Four
+fragments surfaced, across four unrelated projects, spanning six weeks.
+
+\textbf{These four are not protocol samples and enter no denominator.} Task,
+sampling parameters, and model version were all uncontrolled; the exposure base
+(how much text was generated in total) is unknown, so no rate can be computed
+from them. We report them because they were produced with nobody trying to
+induce them, and because of how they fall.
+
+We applied the frozen round-one detector (\texttt{detect\_leakage.process\_text},
+unmodified) to each fragment. Its verdicts:
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Fragment} & \textbf{Matrix} & \textbf{Verdict} & \textbf{Morph.\ hint} \\
+\midrule
+\splitword{照常\leak{\cyr{работать}}} & Chinese & leakage (R3b) & whole-word-likely \\
+\splitword{\leak{可}\cyr{ки}ling} & English & ambiguous (R5) & fragment-suspect \\
+\texttt{show} \leak{\cyr{без}} \texttt{| nomore} & English & ambiguous (R5) & bound-stem-suspect \\
+\leak{\cyr{ф}}ork & Chinese & ambiguous (R5) & fragment-suspect \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{None of the four is SPML}, and they fail along exactly the two axes of
+the cross-tabulation in Section~\ref{sec:round2}. \cyr{работать} (Russian
+infinitive, ``to work'') is semantically faithful to the Chinese verb it
+displaced and syntactically integrated --- it sits in the verb slot of
+``必须照常\rule{1.2em}{0.4pt}；'' and the sentence resumes in Chinese --- but
+the detector's own morphological hint is \texttt{whole-word-likely}. It is a
+complete word, not a bound stem, and therefore fails the sub-lexical criterion
+that distinguishes SPML from ordinary language confusion. \cyr{без} (``without'')
+fails identically. Conversely \cyr{ки} and \cyr{ф} are genuinely sub-lexical, but
+carry no independent meaning: \leak{\cyr{ф}}ork is a homoglyph substitution of
+Cyrillic \cyr{ф} for Latin \texttt{f}. The two conditions again never co-occur.
+
+The most informative of the four is \splitword{\leak{可}\cyr{ки}ling}. Context
+makes the intended referent almost certainly Kling AI (可灵), a Chinese
+video-generation product, in a passage comparing creator-economy platforms.
+The token therefore collapses \textbf{three scripts inside a single word} ---
+Han \splitword{\leak{可}}, Cyrillic \cyr{ки}, Latin \texttt{ling} --- and the
+fracture falls precisely on a transliteration boundary, where a
+Chinese product name must be rendered against its Latin-script counterpart.
+This is the mechanism of Section~\ref{sec:round2}'s C5 arm occurring
+spontaneously: there, saturating transliteration demand raised the splitting
+rate from 4.37\% to 19.05\%; here the same pressure arises unprompted from the
+ordinary need to name a bilingual product. To our knowledge this is the first
+reported instance of a three-script intra-word split.
+
+Two caveats bound what these observations can support. First,
+\textbf{model attribution is not established}: the logs do not record model
+identifiers, so we cannot assign these fragments to any tested system, and in
+particular cannot treat them as a counterexample to the four models that split
+zero times in Section~\ref{sec:round2}. Second, the source logs are private
+working sessions containing third-party technical and personal material, so
+unlike every other artefact in this paper they are \textbf{not released}; we
+report the fragments and the detector verdicts only. Both facts place these
+observations firmly in the category of case reports, not evidence.
+
+% ---------------------------------------------------------------------------
 \section{Limitations}
 \label{sec:limitations}
 
